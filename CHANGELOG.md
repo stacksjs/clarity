@@ -1,3 +1,25 @@
+[Compare changes](https://github.com/stacksjs/clarity/compare/v0.3.33...v0.3.34)
+
+## ⚡ Performance Improvements
+
+- **build**: externalize dependencies and mark package sideEffects false ([695d6b7](https://github.com/stacksjs/clarity/commit/695d6b7)) _(by Chris <chrisbreuer93@gmail.com>)_
+
+## 🤖 Continuous Integration
+
+- name the Pantry publish token PANTRY_TOKEN ([d1bac49](https://github.com/stacksjs/clarity/commit/d1bac49)) _(by Chris <chrisbreuer93@gmail.com>)_
+
+## 🧹 Chores
+
+- release v0.3.34 ([02860f3](https://github.com/stacksjs/clarity/commit/02860f3)) _(by Chris <chrisbreuer93@gmail.com>)_
+- run @stacksjs/logsmith, not the unrelated npm 'logsmith' ([c43c19c](https://github.com/stacksjs/clarity/commit/c43c19c)) _(by Chris <chrisbreuer93@gmail.com>)_
+- release through @stacksjs/bumpx, not the unrelated npm 'bumpx' ([cd0099d](https://github.com/stacksjs/clarity/commit/cd0099d)) _(by Chris <chrisbreuer93@gmail.com>)_
+- **deps**: update shivammathur/setup-php action to v2.37.1 [security] (#3351) ([282aae7](https://github.com/stacksjs/clarity/commit/282aae7)) _(by [renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>](https://github.com/renovate[bot]))_ ([#3351](https://github.com/stacksjs/clarity/issues/3351), [#3351](https://github.com/stacksjs/clarity/issues/3351))
+
+## Contributors
+
+- _Chris <chrisbreuer93@gmail.com>_
+- _[renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>](https://github.com/renovate[bot])_
+
 [Compare changes](https://github.com/stacksjs/clarity/compare/v0.3.32...v0.3.33)
 
 ## 🧹 Chores

@@ -2,7 +2,7 @@
   "name": "@stacksjs/clarity",
   "type": "module",
   "sideEffects": false,
-  "version": "0.3.33",
+  "version": "0.3.34",
   "description": "A modern logging & debugging utility. For browser & server.",
   "author": "Chris Breuer <chris@stacksjs.org>",
   "license": "MIT",
