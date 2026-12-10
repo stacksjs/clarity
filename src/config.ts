@@ -1,13 +1,10 @@
-import type { ClarityConfig } from './types'
+import type { TsLogsConfig } from './types'
 import { join, relative, resolve } from 'node:path'
 import process from 'node:process'
 
-// `bunfig` is required dynamically inside `configReady` to break the
-// circular import chain. bunfig depends on clarity (`Logger` for its own
-// debug output), so a static `import { loadConfig } from 'bunfig'` here
-// would create a cycle: clarity → bunfig → clarity → TDZ on `Logger`.
-// Resolving bunfig lazily on first call sidesteps that — clarity's main
-// module finishes evaluating before bunfig is ever touched.
+// Load `bunfig` dynamically so its own logging dependencies can initialize
+// after this module. This avoids circular initialization when the config
+// loader depends on this logging library.
 
 // Get project root directory (where the package.json is located)
 function getProjectRoot(filePath?: string, options: { relative?: boolean } = {}): string {
@@ -25,11 +22,11 @@ function getProjectRoot(filePath?: string, options: { relative?: boolean } = {})
 }
 
 // Default log directory is in project root
-const defaultLogDirectory = process.env.CLARITY_LOG_DIR || join(getProjectRoot(), 'logs')
+const defaultLogDirectory = process.env.TS_LOGS_LOG_DIR || join(getProjectRoot(), 'logs')
 
-export const defaultConfig: ClarityConfig = {
+export const defaultConfig: TsLogsConfig = {
   level: 'info',
-  defaultName: 'clarity',
+  defaultName: 'ts-logs',
   timestamp: true,
   colors: true,
   format: 'text',
@@ -52,39 +49,39 @@ export const defaultConfig: ClarityConfig = {
 }
 
 // `config` is exported synchronously, populated from `defaultConfig` and
-// **mutated in place** when the user's `clarity.config.ts` (if any) finishes
+// **mutated in place** when the user's `ts-logs.config.ts` (if any) finishes
 // loading via `configReady`.
 //
 // Why not the obvious `export const config = await loadConfig()`: top-level
 // await turns this module — and therefore *every* dependent of
-// `@stacksjs/clarity` — into an async-init module. Anything bundled along
-// with clarity inherits the TLA, so a single misbehaving config file (or a
+// `ts-logs` — into an async-init module. Anything bundled along
+// with ts-logs inherits the TLA, so a single misbehaving config file (or a
 // transient `bunfig` hang) can freeze importers like `@stacksjs/bunpress`
 // at module-evaluation time. Keeping the export synchronous decouples
 // "logger usable" from "user config resolved".
-export const config: ClarityConfig = { ...defaultConfig }
+export const config: TsLogsConfig = { ...defaultConfig }
 
 /**
- * Resolves once the user's `clarity.config.{ts,js,json}` (if present) has
+ * Resolves once the user's `ts-logs.config.{ts,js,json}` (if present) has
  * been merged onto `config`. Callers that need the resolved values can
  * `await configReady`; everyone else (the common case) just uses `config`
  * with default values until the project's overrides land.
  */
-export const configReady: Promise<ClarityConfig> = (async () => {
+export const configReady: Promise<TsLogsConfig> = (async () => {
   try {
     const { loadConfig: bunfigLoadConfig } = await import('bunfig')
     const loadedConfig = await bunfigLoadConfig({
-      name: 'clarity',
+      name: 'ts-logs',
       alias: 'logging',
       defaultConfig,
       cwd: process.cwd(),
-    }) as Partial<ClarityConfig> | undefined
+    }) as Partial<TsLogsConfig> | undefined
 
     if (loadedConfig)
       Object.assign(config, loadedConfig)
   }
   catch {
-    // Leave defaults in place — clarity remains fully functional.
+    // Leave defaults in place — ts-logs remains fully functional.
   }
   return config
 })()

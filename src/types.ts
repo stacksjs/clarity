@@ -56,7 +56,7 @@ export interface RotationConfig {
   }
 }
 
-export interface ClarityConfig {
+export interface TsLogsConfig {
   /**
    * Default log level
    * @default 'info'
@@ -101,7 +101,7 @@ export interface ClarityConfig {
 
   /**
    * Directory to store log files
-   * If not specified, defaults to ~/.clarity/logs
+   * If not specified, defaults to the logs directory in the project root
    */
   logDirectory: string
 
@@ -123,7 +123,7 @@ export interface ClarityConfig {
   writeToFile?: boolean
 }
 
-export type ClarityOptions = Partial<ClarityConfig>
+export type TsLogsOptions = Partial<TsLogsConfig>
 
 export interface Formatter {
   format: (entry: LogEntry, forFile?: boolean) => Promise<string>

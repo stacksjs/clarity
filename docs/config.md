@@ -1,16 +1,16 @@
 # Configuration Guide
 
-Clarity offers flexible configuration options to suit your needs, from basic logging setup to advanced production features. This guide covers all available configuration methods and options.
+ts-logs offers flexible configuration options to suit your needs, from basic logging setup to advanced production features. This guide covers all available configuration methods and options.
 
 ## Configuration Methods
 
 ### 1. Programmatic Configuration
 
-The most direct way to configure Clarity is through code:
+The most direct way to configure ts-logs is through code:
 
 ```ts
-import type { ClarityConfig } from 'clarity'
-import { Logger } from 'clarity'
+import type { TsLogsConfig } from 'ts-logs'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   // Basic Settings
@@ -22,7 +22,7 @@ const logger = new Logger('app', {
   // Log Management
   maxLogSize: 5 * 1024 * 1024, // 5MB
   maxLogFiles: 10,
-  logDirectory: '~/.clarity/logs',
+  logDirectory: '~/.ts-logs/logs',
 
   // Advanced Features
   rotation: {
@@ -55,14 +55,14 @@ DEBUG=api:*              # Enable all API-related logs
 DEBUG=api:auth           # Enable only API auth logs
 
 # Log Levels
-LOG*LEVEL=debug         # Show all logs
-LOG*LEVEL=error         # Show only errors
+TS_LOGS_LEVEL=debug         # Show all logs
+TS_LOGS_LEVEL=error         # Show only errors
 
 # Configuration
-CLARITY*MAX*SIZE=5242880    # 5MB max file size
-CLARITY*MAX*FILES=10        # Keep 10 rotated files
-CLARITY*COMPRESS=true       # Compress rotated files
-CLARITY*LOG*DIR=/logs      # Custom log directory
+TS_LOGS_MAX_LOG_SIZE=5242880    # 5MB max file size
+TS_LOGS_ROTATION_MAX_FILES=10        # Keep 10 rotated files
+TS_LOGS_ROTATION_COMPRESS=true       # Compress rotated files
+TS_LOGS_LOG_DIR=/logs      # Custom log directory
 ```
 
 ### 3. CLI Configuration
@@ -71,15 +71,15 @@ Manage settings through the CLI:
 
 ```bash
 # View current configuration
-clarity config list
+ts-logs config list
 
 # Get specific setting
-clarity config get maxLogSize
+ts-logs config get maxLogSize
 
 # Update settings
-clarity config set --level debug
-clarity config set --maxLogSize 5242880
-clarity config set --compress true
+ts-logs config set --level debug
+ts-logs config set --maxLogSize 5242880
+ts-logs config set --compress true
 ```
 
 ## Configuration Options

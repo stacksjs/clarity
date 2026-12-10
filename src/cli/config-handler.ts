@@ -1,12 +1,12 @@
 import type { CliOptions } from './cli-types'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { Logger } from '../index'
 import { configManager } from '../storage/config-manager'
 
-const CONFIG_FILE = join(homedir(), '.clarity', 'config.json')
+const CONFIG_FILE = join(homedir(), '.ts-logs', 'config.json')
 
 export async function handleConfig(options: CliOptions): Promise<void> {
   const logger = new Logger('cli:config')
@@ -58,6 +58,7 @@ export async function loadConfig(): Promise<Record<string, any>> {
 
 export async function saveConfig(config: Record<string, any>): Promise<void> {
   try {
+    await mkdir(dirname(CONFIG_FILE), { recursive: true })
     await writeFile(CONFIG_FILE, JSON.stringify(config, null, 2))
   }
   catch (error) {

@@ -1,13 +1,13 @@
 # Formatting
 
-Clarity provides flexible formatting options for log messages, helping you create clear, structured, and readable logs.
+ts-logs provides flexible formatting options for log messages, helping you create clear, structured, and readable logs.
 
 ## Format Strings
 
-Clarity supports format string placeholders similar to `printf` in C or `console.log` in JavaScript:
+ts-logs supports format string placeholders similar to `printf` in C or `console.log` in JavaScript:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -37,10 +37,10 @@ await logger.info('Config: %o', { server: 'api.example.com', port: 443 })
 
 ## Color Formatting
 
-Clarity provides color formatting for terminal output:
+ts-logs provides color formatting for terminal output:
 
 ```ts
-import { blue, colorize, green, Logger, red } from 'clarity'
+import { blue, colorize, green, Logger, red } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -66,7 +66,7 @@ reset, bold, dim
 
 ## Output Formats
 
-Clarity supports different output formats:
+ts-logs supports different output formats:
 
 ### Text Format (Default)
 
@@ -98,7 +98,7 @@ Output:
 You can create custom formatters by implementing the `Formatter` interface:
 
 ```ts
-import { Formatter, LogEntry, Logger } from 'clarity'
+import { Formatter, LogEntry, Logger } from 'ts-logs'
 
 // Create a custom formatter
 const csvFormatter: Formatter = {
@@ -170,23 +170,23 @@ Output:
 Remove color codes from log output:
 
 ```ts
-import { stripColors } from 'clarity'
+import { stripColors } from 'ts-logs'
 
 const coloredText = `${red}Error:${reset} Failed`
 const plainText = stripColors(coloredText) // "Error: Failed"
 ```
 
-Clarity's flexible formatting options help you create logs that are useful for both humans and machines.
+ts-logs's flexible formatting options help you create logs that are useful for both humans and machines.
 
 ## Hyperlinks (OSC 8)
 
-Clarity renders Markdown-style links as clickable hyperlinks in capable terminals like Ghostty.
+ts-logs renders Markdown-style links as clickable hyperlinks in capable terminals like Ghostty.
 
 - `[Ghostty docs](https://ghostty.org/docs)` becomes a clickable link.
 - Local files are converted into `file://` links if they exist, e.g. `[open log](./logs/app.log)`.
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('docs')
 

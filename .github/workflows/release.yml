@@ -34,10 +34,10 @@ jobs:
         uses: stacksjs/action-releaser@v1.2.9
         with:
           files: |
-            bin/clarity-linux-x64.zip
-            bin/clarity-linux-arm64.zip
-            bin/clarity-windows-x64.zip
-            bin/clarity-darwin-x64.zip
-            bin/clarity-darwin-arm64.zip
+            bin/ts-logs-linux-x64.zip
+            bin/ts-logs-linux-arm64.zip
+            bin/ts-logs-windows-x64.zip
+            bin/ts-logs-darwin-x64.zip
+            bin/ts-logs-darwin-arm64.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

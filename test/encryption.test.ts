@@ -29,7 +29,7 @@ describe('encryption/decryption performance and correctness', () => {
     const keyId = 'test-key-1'
     logger.setTestEncryptionKey(keyId, key)
 
-    const message = `Hello Clarity! ${'x'.repeat(1024)}` // ~1KB payload
+    const message = `Hello ts-logs! ${'x'.repeat(1024)}` // ~1KB payload
 
     const encrypted = encryptWithAesGcm(message, key)
 

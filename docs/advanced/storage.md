@@ -1,6 +1,6 @@
 # Storage
 
-Clarity provides robust storage mechanisms for log files and configuration management. This page focuses on storage-related functionality, particularly the configuration manager.
+ts-logs provides robust storage mechanisms for log files and configuration management. This page focuses on storage-related functionality, particularly the configuration manager.
 
 ## ConfigManager
 
@@ -12,10 +12,10 @@ The `ConfigManager` is responsible for managing configuration storage, loading, 
 - Validating configuration values
 
 ```ts
-import { ConfigManager } from 'clarity/storage'
+import { ConfigManager } from 'ts-logs/storage'
 
 // Initialize with a name and optional default config
-const manager = new ConfigManager('clarity', {
+const manager = new ConfigManager('ts-logs', {
   level: 'info',
   logDirectory: './logs',
 })
@@ -32,16 +32,16 @@ await manager.updateConfig({
 
 ## Log File Storage
 
-Clarity automatically manages log file storage in the configured log directory. By default, this is set to `<project_root>/logs`.
+ts-logs automatically manages log file storage in the configured log directory. By default, this is set to `<project_root>/logs`.
 
 The path can be customized through:
 
 1. Configuration options
-2. Environment variables (`CLARITY_LOG_DIR`)
+2. Environment variables (`TS_LOGS_LOG_DIR`)
 3. Programmatic setting
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Set custom log directory at creation time
 const logger = new Logger('app', {
@@ -54,7 +54,7 @@ const logDir = logger.getLogDirectory()
 
 ## File Locking
 
-When writing logs to disk, Clarity implements file locking to prevent concurrent access issues:
+When writing logs to disk, ts-logs implements file locking to prevent concurrent access issues:
 
 - Uses file descriptors for exclusive access
 - Implements proper synchronization when writing to files
@@ -62,10 +62,10 @@ When writing logs to disk, Clarity implements file locking to prevent concurrent
 
 ## Log Rotation
 
-Clarity supports automatic log rotation to manage log file sizes and retention:
+ts-logs supports automatic log rotation to manage log file sizes and retention:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Configure rotation
 const logger = new Logger('app', {
@@ -91,10 +91,10 @@ Rotated files can be:
 
 ## Encryption
 
-For sensitive logs, Clarity supports encryption:
+For sensitive logs, ts-logs supports encryption:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Set up encryption
 const logger = new Logger('secure-app', {
@@ -119,7 +119,7 @@ Encryption features include:
 The configuration system supports persistence across application restarts:
 
 ```ts
-import { ConfigManager } from 'clarity/storage'
+import { ConfigManager } from 'ts-logs/storage'
 
 // Initialize config manager
 const manager = new ConfigManager('my-app')
@@ -143,7 +143,7 @@ The configuration is stored in:
 ### Path Resolution
 
 ```ts
-import { getProjectRoot } from 'clarity/config'
+import { getProjectRoot } from 'ts-logs/config'
 
 // Get project root directory
 const rootDir = getProjectRoot()
@@ -155,7 +155,7 @@ const logsPath = getProjectRoot('logs', { relative: true })
 ### Working with Log Files
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -173,10 +173,10 @@ stream.on('data', (chunk) => {
 
 ## Custom Storage Adapters
 
-Clarity's architecture allows for implementing custom storage adapters for special use cases:
+ts-logs's architecture allows for implementing custom storage adapters for special use cases:
 
 ```ts
-import { config, Logger } from 'clarity'
+import { config, Logger } from 'ts-logs'
 import { S3StorageAdapter } from './my-adapters'
 
 // Example of extending with a custom storage adapter

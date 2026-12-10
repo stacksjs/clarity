@@ -10,7 +10,7 @@ import { handleClear, handleConfig, handleExport, handleLog, handleSearch, handl
 export async function createCli(options: { logDirectory?: string } = {
   logDirectory: 'logs',
 }): Promise<CAC> {
-  const cli = cac('clarity')
+  const cli = cac('ts-logs')
 
   const logger = new LoggerClass('cli', {
     logDirectory: options.logDirectory,

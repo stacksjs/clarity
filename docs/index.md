@@ -3,7 +3,7 @@
 layout: home
 
 hero:
-  name: "clarity"
+  name: "ts-logs"
   text: "Better logging & debugging."
   tagline: "A modern TypeScript logging solution that just works."
   image: /images/logo-white.png
@@ -13,7 +13,7 @@ hero:
       link: /intro
     - theme: alt
       text: View on GitHub
-      link: https://github.com/stacksjs/clarity
+      link: https://github.com/stacksjs/ts-logs
 
 features:
   - title: "Beautiful Colored Output"

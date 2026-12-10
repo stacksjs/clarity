@@ -1,6 +1,6 @@
 # Advanced Formatters
 
-Clarity provides extensive formatting capabilities through its formatter system. This page covers how to work with built-in formatters and create custom formatters for your specific needs.
+ts-logs provides extensive formatting capabilities through its formatter system. This page covers how to work with built-in formatters and create custom formatters for your specific needs.
 
 ## Formatter Interface
 
@@ -20,7 +20,7 @@ The interface requires:
 
 ## Built-in Formatters
 
-Clarity includes several built-in formatters:
+ts-logs includes several built-in formatters:
 
 ### Text Formatter
 
@@ -66,7 +66,7 @@ The pretty formatter enhances readability with:
 You can create custom formatters for specialized needs:
 
 ```ts
-import { Formatter, LogEntry } from 'clarity'
+import { Formatter, LogEntry } from 'ts-logs'
 
 // Example: CSV Formatter
 const csvFormatter: Formatter = {
@@ -89,12 +89,12 @@ const logger = new Logger('app', { formatter: csvFormatter })
 
 ## Format Utilities
 
-Clarity provides utilities for formatting specific parts of log entries:
+ts-logs provides utilities for formatting specific parts of log entries:
 
 ### String Formatting
 
 ```ts
-import { format } from 'clarity'
+import { format } from 'ts-logs'
 
 // Format with placeholders
 const message = format('Found %d errors in %s', 3, 'document.txt')
@@ -112,7 +112,7 @@ const obj = format('Config: %o', { server: 'api.example.com', port: 443 })
 ### Color Formatting
 
 ```ts
-import { blue, colorize, green, red, reset, stripColors } from 'clarity'
+import { blue, colorize, green, red, reset, stripColors } from 'ts-logs'
 
 // Wrap text with color
 const status = colorize('SUCCESS', green)
@@ -244,4 +244,4 @@ const elasticsearchFormatter: Formatter = {
 }
 ```
 
-By leveraging the formatter system, you can adapt Clarity's output to suit any logging requirements or external systems.
+By leveraging the formatter system, you can adapt ts-logs's output to suit any logging requirements or external systems.

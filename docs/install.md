@@ -1,6 +1,6 @@
 # Install
 
-Installing `clarity` is easy. Simply pull it in via your package manager of choice, or download the binary directly.
+Installing `ts-logs` is easy. Simply pull it in via your package manager of choice, or download the binary directly.
 
 ## Package Managers
 
@@ -9,44 +9,44 @@ Choose your package manager of choice:
 ::: code-group
 
 ```sh [npm]
-npm install --save-dev @stacksjs/clarity
-# npm i -d @stacksjs/clarity
+npm install --save-dev ts-logs
+# npm i -d ts-logs
 
 # or, install globally via
-npm i -g @stacksjs/clarity
+npm i -g ts-logs
 ```
 
 ```sh [bun]
-bun install --dev @stacksjs/clarity
-# bun add --dev @stacksjs/clarity
-# bun i -d @stacksjs/clarity
+bun install --dev ts-logs
+# bun add --dev ts-logs
+# bun i -d ts-logs
 
 # or, install globally via
-bun add --global @stacksjs/clarity
+bun add --global ts-logs
 ```
 
 ```sh [pnpm]
-pnpm add --save-dev @stacksjs/clarity
-# pnpm i -d @stacksjs/clarity
+pnpm add --save-dev ts-logs
+# pnpm i -d ts-logs
 
 # or, install globally via
-pnpm add --global @stacksjs/clarity
+pnpm add --global ts-logs
 ```
 
 ```sh [yarn]
-yarn add --dev @stacksjs/clarity
-# yarn i -d @stacksjs/clarity
+yarn add --dev ts-logs
+# yarn i -d ts-logs
 
 # or, install globally via
-yarn global add @stacksjs/clarity
+yarn global add ts-logs
 ```
 
 ```sh [brew]
-brew install clarity # coming soon
+brew install ts-logs # coming soon
 ```
 
 ```sh [pkgx]
-pkgx clarity # coming soon
+pkgx ts-logs # coming soon
 ```
 
 :::
@@ -61,56 +61,56 @@ Choose the binary that matches your platform and architecture:
 
 ```sh [macOS (arm64)]
 # Download the binary
-curl -L https://github.com/stacksjs/clarity/releases/download/v0.2.0/clarity-darwin-arm64 -o clarity
+curl -L https://github.com/stacksjs/ts-logs/releases/latest/download/ts-logs-darwin-arm64 -o ts-logs
 
 # Make it executable
-chmod +x clarity
+chmod +x ts-logs
 
 # Move it to your PATH
-mv clarity /usr/local/bin/clarity
+mv ts-logs /usr/local/bin/ts-logs
 ```
 
 ```sh [macOS (x64)]
 # Download the binary
-curl -L https://github.com/stacksjs/clarity/releases/download/v0.2.0/clarity-darwin-x64 -o clarity
+curl -L https://github.com/stacksjs/ts-logs/releases/latest/download/ts-logs-darwin-x64 -o ts-logs
 
 # Make it executable
-chmod +x clarity
+chmod +x ts-logs
 
 # Move it to your PATH
-mv clarity /usr/local/bin/clarity
+mv ts-logs /usr/local/bin/ts-logs
 ```
 
 ```sh [Linux (arm64)]
 # Download the binary
-curl -L https://github.com/stacksjs/clarity/releases/download/v0.2.0/clarity-linux-arm64 -o clarity
+curl -L https://github.com/stacksjs/ts-logs/releases/latest/download/ts-logs-linux-arm64 -o ts-logs
 
 # Make it executable
-chmod +x clarity
+chmod +x ts-logs
 
 # Move it to your PATH
-mv clarity /usr/local/bin/clarity
+mv ts-logs /usr/local/bin/ts-logs
 ```
 
 ```sh [Linux (x64)]
 # Download the binary
-curl -L https://github.com/stacksjs/clarity/releases/download/v0.2.0/clarity-linux-x64 -o clarity
+curl -L https://github.com/stacksjs/ts-logs/releases/latest/download/ts-logs-linux-x64 -o ts-logs
 
 # Make it executable
-chmod +x clarity
+chmod +x ts-logs
 
 # Move it to your PATH
-mv clarity /usr/local/bin/clarity
+mv ts-logs /usr/local/bin/ts-logs
 ```
 
 ```sh [Windows (x64)]
 # Download the binary
-curl -L https://github.com/stacksjs/clarity/releases/download/v0.2.0/clarity-windows-x64.exe -o clarity.exe
+curl -L https://github.com/stacksjs/ts-logs/releases/latest/download/ts-logs-windows-x64.exe -o ts-logs.exe
 
 # Move it to your PATH (adjust the path as needed)
-move clarity.exe C:\Windows\System32\clarity.exe
+move ts-logs.exe C:\Windows\System32\ts-logs.exe
 ```
 
 ::: tip
-You can also find the `clarity` binaries in GitHub [releases](https://github.com/stacksjs/clarity/releases).
+You can also find the `ts-logs` binaries in GitHub [releases](https://github.com/stacksjs/ts-logs/releases).
 :::

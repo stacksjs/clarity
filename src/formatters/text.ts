@@ -1,4 +1,4 @@
-import type { ClarityConfig, Formatter, LogEntry, LogLevel } from '../types'
+import type { TsLogsConfig, Formatter, LogEntry, LogLevel } from '../types'
 import process from 'node:process'
 import * as colors from '../colors'
 import { format } from '../format'
@@ -29,7 +29,7 @@ const ANSI = {
 }
 
 export class TextFormatter implements Formatter {
-  constructor(private config: ClarityConfig) { }
+  constructor(private config: TsLogsConfig) { }
 
   async format(entry: LogEntry, forFile: boolean = false): Promise<string> {
     const timestamp = this.config.timestamp ? `${colors.colorize(entry.timestamp.toISOString(), colors.gray)} ` : ''

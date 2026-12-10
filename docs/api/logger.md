@@ -1,11 +1,11 @@
 # Logger
 
-The Logger class is the core component of Clarity, providing robust logging functionality with support for multiple output formats, log levels, file rotation, encryption, and more.
+The Logger class is the core component of ts-logs, providing robust logging functionality with support for multiple output formats, log levels, file rotation, encryption, and more.
 
 ## Basic Usage
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Create a logger with a name
 const logger = new Logger('app')
@@ -308,7 +308,7 @@ Gets the current rotation configuration.
 ### getConfig
 
 ```ts
-getConfig(): ClarityConfig
+getConfig(): TsLogsConfig
 ```
 
 Gets the complete configuration.
@@ -333,10 +333,10 @@ Checks if the logger is running in server mode.
 
 ## Default Logger
 
-Clarity provides a pre-configured logger instance:
+ts-logs provides a pre-configured logger instance:
 
 ```ts
-import { logger } from 'clarity'
+import { logger } from 'ts-logs'
 
 // Use the default logger
 await logger.info('Application started')
@@ -349,7 +349,7 @@ The default logger uses the name 'stacks' and applies the global configuration.
 ### Custom Formatting
 
 ```ts
-import { Logger, JsonFormatter } from 'clarity'
+import { Logger, JsonFormatter } from 'ts-logs'
 
 const logger = new Logger('api', {
   formatter: new JsonFormatter(),
@@ -362,7 +362,7 @@ const logger = new Logger('api', {
 ### Fingers-Crossed Mode
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Only write to log file when errors occur
 const logger = new Logger('app', {
@@ -378,7 +378,7 @@ const logger = new Logger('app', {
 ### Log Rotation with Encryption
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('secure-app', {
   rotation: {

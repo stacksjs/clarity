@@ -1,15 +1,15 @@
 # Integrations
 
-Clarity is designed to integrate seamlessly with other tools and systems in your logging and monitoring stack. This guide covers how to integrate Clarity with popular logging aggregators, monitoring systems, and frameworks.
+ts-logs is designed to integrate seamlessly with other tools and systems in your logging and monitoring stack. This guide covers how to integrate ts-logs with popular logging aggregators, monitoring systems, and frameworks.
 
 ## Log Aggregation Systems
 
 ### ELK Stack (Elasticsearch, Logstash, Kibana)
 
-Clarity can be configured to output logs in a format compatible with the ELK stack:
+ts-logs can be configured to output logs in a format compatible with the ELK stack:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import { ElasticsearchFormatter } from './custom-formatters'
 
 // Create a logger with Elasticsearch-friendly output
@@ -26,7 +26,7 @@ Example custom Elasticsearch formatter:
 
 ```ts
 import os from 'node:os'
-import { Formatter, LogEntry } from 'clarity'
+import { Formatter, LogEntry } from 'ts-logs'
 
 class ElasticsearchFormatter implements Formatter {
   constructor(private options: { addMetadata: boolean, includeHostInfo: boolean }) {}
@@ -76,7 +76,7 @@ class ElasticsearchFormatter implements Formatter {
 Integration with Datadog using the Datadog agent:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import { DatadogFormatter } from './datadog-formatter'
 
 const logger = new Logger('app', {
@@ -91,7 +91,7 @@ const logger = new Logger('app', {
 Example Datadog formatter:
 
 ```ts
-import { Formatter, LogEntry } from 'clarity'
+import { Formatter, LogEntry } from 'ts-logs'
 
 class DatadogFormatter implements Formatter {
   constructor(private config: { service: string, env: string, version: string }) {}
@@ -135,7 +135,7 @@ class DatadogFormatter implements Formatter {
 Send logs to AWS CloudWatch:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import { CloudWatchTransport } from './cloudwatch-transport'
 
 const logger = new Logger('app', {
@@ -235,7 +235,7 @@ class CloudWatchTransport implements Transport {
 Integration with Google Cloud Logging:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import { GCPLogFormatter } from './gcp-formatter'
 
 const logger = new Logger('app', {
@@ -253,10 +253,10 @@ const logger = new Logger('app', {
 
 ### Express.js
 
-Integrate Clarity with Express.js for HTTP request logging:
+Integrate ts-logs with Express.js for HTTP request logging:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import express from 'express'
 
 const app = express()
@@ -306,13 +306,13 @@ app.use((err, req, res, next) => {
 
 ### NestJS
 
-Create a custom NestJS logger using Clarity:
+Create a custom NestJS logger using ts-logs:
 
 ```ts
 import { LoggerService } from '@nestjs/common'
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
-export class ClarityLogger implements LoggerService {
+export class TsLogsLogger implements LoggerService {
   private logger: Logger
   private contextLogger: Record<string, Logger> = {}
 
@@ -362,11 +362,11 @@ Usage in NestJS main.ts:
 ```ts
 import { NestFactory } from '@nestjs/core'
 import { AppModule } from './app.module'
-import { ClarityLogger } from './clarity-logger'
+import { TsLogsLogger } from './ts-logs-logger'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
-    logger: new ClarityLogger(),
+    logger: new TsLogsLogger(),
   })
 
   await app.listen(3000)
@@ -382,7 +382,7 @@ bootstrap()
 Track MongoDB operations:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import { MongoClient } from 'mongodb'
 
 const logger = new Logger('mongodb')
@@ -437,7 +437,7 @@ async function connectWithLogging() {
 
 ## Creating Custom Integrations
 
-The flexibility of Clarity allows you to create custom integrations with any system. The key components for integration are:
+The flexibility of ts-logs allows you to create custom integrations with any system. The key components for integration are:
 
 1. **Custom Formatters**: Create formatters that output logs in the format expected by your target system
 2. **Transport Adapters**: Implement custom transport adapters to send logs to external services
@@ -494,4 +494,4 @@ class EnhancedLogger extends Logger {
 }
 ```
 
-By leveraging these integration patterns, Clarity can easily become part of a comprehensive logging and monitoring stack for your applications.
+By leveraging these integration patterns, ts-logs can easily become part of a comprehensive logging and monitoring stack for your applications.

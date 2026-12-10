@@ -1,6 +1,6 @@
 # Log Rotation
 
-Log rotation is an essential feature for managing log files in production environments. Clarity provides flexible log rotation capabilities to:
+Log rotation is an essential feature for managing log files in production environments. ts-logs provides flexible log rotation capabilities to:
 
 - Prevent log files from growing too large
 - Maintain a history of log files for a specified period
@@ -12,7 +12,7 @@ Log rotation is an essential feature for managing log files in production enviro
 Rotation can be enabled when creating a logger:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   rotation: {
@@ -26,7 +26,7 @@ const logger = new Logger('app', {
 
 ## Rotation Methods
 
-Clarity supports multiple rotation strategies:
+ts-logs supports multiple rotation strategies:
 
 ### Time-based Rotation
 
@@ -141,7 +141,7 @@ const logger = new Logger('app', {
 You can also trigger rotation programmatically:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -153,7 +153,7 @@ This is useful when you need to force rotation based on application events, such
 
 ## Handling Rotation Failures
 
-Clarity is designed to handle rotation failures gracefully:
+ts-logs is designed to handle rotation failures gracefully:
 
 1. If a rotation operation fails, the error is logged and the original log file continues to be used
 2. Pending log writes are preserved and not lost during rotation
@@ -164,7 +164,7 @@ Clarity is designed to handle rotation failures gracefully:
 A complete rotation configuration with all options:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   rotation: {

@@ -7,7 +7,7 @@ The colors module provides ANSI color codes for terminal output. It allows for c
 The module exports basic ANSI color codes for manipulating text style:
 
 ```ts
-import { bold, dim, reset } from 'clarity'
+import { bold, dim, reset } from 'ts-logs'
 
 console.log(`${bold}This is bold${reset} and this is not`)
 console.log(`${dim}This is dimmed${reset} and this is not`)
@@ -18,7 +18,7 @@ console.log(`${dim}This is dimmed${reset} and this is not`)
 Foreground colors change the text color:
 
 ```ts
-import { blue, cyan, gray, green, magenta, red, white, yellow } from 'clarity'
+import { blue, cyan, gray, green, magenta, red, white, yellow } from 'ts-logs'
 
 console.log(`${red}This is red text${reset}`)
 console.log(`${green}This is green text${reset}`)
@@ -35,7 +35,7 @@ console.log(`${gray}This is gray text${reset}`)
 Background colors change the color behind the text:
 
 ```ts
-import { bgBlack, bgBlue, bgCyan, bgGreen, bgMagenta, bgRed, bgWhite, bgYellow } from 'clarity'
+import { bgBlack, bgBlue, bgCyan, bgGreen, bgMagenta, bgRed, bgWhite, bgYellow } from 'ts-logs'
 
 console.log(`${bgRed}This has a red background${reset}`)
 console.log(`${bgGreen}This has a green background${reset}`)
@@ -51,7 +51,7 @@ console.log(`${bgWhite}This has a white background${reset}`)
 The module also provides a mapping of log levels to colors:
 
 ```ts
-import { levels } from 'clarity'
+import { levels } from 'ts-logs'
 
 // Example: levels.debug contains gray
 // Example: levels.info contains blue
@@ -67,7 +67,7 @@ import { levels } from 'clarity'
 Wraps text with color codes:
 
 ```ts
-import { colorize, red } from 'clarity'
+import { colorize, red } from 'ts-logs'
 
 // Both produce the same result:
 const errorText1 = colorize('Error message', red)
@@ -79,7 +79,7 @@ const errorText2 = `${red}Error message${reset}`
 Removes ANSI color codes from text:
 
 ```ts
-import { colorize, red, stripColors } from 'clarity'
+import { colorize, red, stripColors } from 'ts-logs'
 
 const coloredText = colorize('Error message', red)
 const plainText = stripColors(coloredText) // "Error message"

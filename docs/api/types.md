@@ -1,6 +1,6 @@
 # Types
 
-The types module defines TypeScript interfaces and types used throughout the Clarity library. These types provide robust type safety and IntelliSense support.
+The types module defines TypeScript interfaces and types used throughout the ts-logs library. These types provide robust type safety and IntelliSense support.
 
 ## Log Levels
 
@@ -98,12 +98,12 @@ export interface RotationConfig {
 }
 ```
 
-### ClarityConfig
+### TsLogsConfig
 
-The `ClarityConfig` interface defines the complete configuration for Clarity:
+The `TsLogsConfig` interface defines the complete configuration for ts-logs:
 
 ```ts
-export interface ClarityConfig {
+export interface TsLogsConfig {
   level: LogLevel
   defaultName: string
   timestamp: boolean
@@ -117,12 +117,12 @@ export interface ClarityConfig {
 }
 ```
 
-### ClarityOptions
+### TsLogsOptions
 
-The `ClarityOptions` type is a partial version of `ClarityConfig` for providing optional configuration:
+The `TsLogsOptions` type is a partial version of `TsLogsConfig` for providing optional configuration:
 
 ```ts
-export type ClarityOptions = Partial<ClarityConfig>
+export type TsLogsOptions = Partial<TsLogsConfig>
 ```
 
 ### Formatter
@@ -178,7 +178,7 @@ export interface Logger {
 ### Using LogLevel
 
 ```ts
-import type { LogLevel } from 'clarity'
+import type { LogLevel } from 'ts-logs'
 
 function setLogLevel(level: LogLevel) {
   // Set the log level for your application
@@ -193,7 +193,7 @@ setLogLevel('info') // Valid
 ### Creating Custom Configuration
 
 ```ts
-import type { ClarityConfig, RotationConfig } from 'clarity'
+import type { TsLogsConfig, RotationConfig } from 'ts-logs'
 
 const rotationConfig: RotationConfig = {
   frequency: 'daily',
@@ -202,7 +202,7 @@ const rotationConfig: RotationConfig = {
   compress: true,
 }
 
-const config: ClarityConfig = {
+const config: TsLogsConfig = {
   level: 'info',
   defaultName: 'myapp',
   timestamp: true,

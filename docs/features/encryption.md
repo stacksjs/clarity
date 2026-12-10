@@ -1,13 +1,13 @@
 # Log Encryption
 
-Clarity provides robust encryption capabilities to secure sensitive log data. Encryption is particularly valuable when logs contain personal identifiable information (PII), credentials, or other confidential information.
+ts-logs provides robust encryption capabilities to secure sensitive log data. Encryption is particularly valuable when logs contain personal identifiable information (PII), credentials, or other confidential information.
 
 ## Enabling Encryption
 
 Encryption is configured as part of the rotation options:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   rotation: {
@@ -30,7 +30,7 @@ const logger = new Logger('app', {
 
 ## Encryption Algorithms
 
-Clarity supports several secure encryption algorithms:
+ts-logs supports several secure encryption algorithms:
 
 | Algorithm | Description | Security Level |
 |-----------|-------------|---------------|
@@ -53,7 +53,7 @@ GCM and ChaCha20-Poly1305 are authenticated encryption modes that provide both c
 
 ## Key Management
 
-Clarity implements secure key management to protect encryption keys:
+ts-logs implements secure key management to protect encryption keys:
 
 1. **Automatic key generation**: Secure random keys are generated automatically
 2. **Key storage**: Keys are stored securely in memory during runtime
@@ -105,10 +105,10 @@ Compressing data before encryption:
 
 ## Decrypting Logs
 
-Clarity provides methods to decrypt logs when needed:
+ts-logs provides methods to decrypt logs when needed:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('secure-app', {
   // ... encryption configuration
@@ -153,7 +153,7 @@ Encryption adds some processing overhead:
 
 ## Implementation Details
 
-Clarity uses industry-standard encryption methods:
+ts-logs uses industry-standard encryption methods:
 
 1. The `node:crypto` module provides cryptographic functions
 2. Encryption keys are securely generated using cryptographically secure random number generation
@@ -163,7 +163,7 @@ Clarity uses industry-standard encryption methods:
 ## Example: Compliant Healthcare Logging
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // HIPAA-compliant logger for healthcare data
 const patientLogger = new Logger('patient-records', {

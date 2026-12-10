@@ -1,17 +1,17 @@
 # Config
 
-The config module provides functionality for configuring the Clarity logging system, including default settings and configuration loading.
+The config module provides functionality for configuring the ts-logs logging system, including default settings and configuration loading.
 
 ## Default Configuration
 
-Clarity comes with sensible default settings that work out of the box. The default configuration is defined in the `defaultConfig` object:
+ts-logs comes with sensible default settings that work out of the box. The default configuration is defined in the `defaultConfig` object:
 
 ```ts
-import { defaultConfig } from 'clarity'
+import { defaultConfig } from 'ts-logs'
 
 // Default config includes:
 // - Log level: info
-// - Default logger name: clarity
+// - Default logger name: ts-logs
 // - Timestamps enabled
 // - Colors enabled
 // - Text format
@@ -22,12 +22,12 @@ import { defaultConfig } from 'clarity'
 
 ## Configuration Structure
 
-The configuration follows the `ClarityConfig` interface, which includes:
+The configuration follows the `TsLogsConfig` interface, which includes:
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `level` | `LogLevel` | `'info'` | Default log level for all loggers |
-| `defaultName` | `string` | `'clarity'` | Default name for new loggers |
+| `defaultName` | `string` | `'ts-logs'` | Default name for new loggers |
 | `timestamp` | `boolean` | `true` | Whether to include timestamps in logs |
 | `colors` | `boolean` | `true` | Whether to use colors in console output |
 | `format` | `'text'` \| `'json'` | `'text'` | Default output format |
@@ -58,16 +58,16 @@ const config = {
 
 ## Loading Configuration
 
-Clarity automatically loads configuration from various sources, with the following priority (highest to lowest):
+ts-logs automatically loads configuration from various sources, with the following priority (highest to lowest):
 
-1. Environment variables (e.g., `CLARITY_LOG_DIR`)
-2. Configuration file (`clarity.config.js`, `clarity.config.ts`, etc.)
+1. Environment variables (e.g., `TS_LOGS_LOG_DIR`)
+2. Configuration file (`ts-logs.config.js`, `ts-logs.config.ts`, etc.)
 3. Default configuration
 
 The configuration is loaded using the Bunfig library:
 
 ```ts
-import { config } from 'clarity'
+import { config } from 'ts-logs'
 
 // Access the loaded configuration
 console.log(`Log level: ${config.level}`)
@@ -90,8 +90,8 @@ You can use environment variables to override configuration:
 
 | Environment Variable | Description |
 |----------------------|-------------|
-| `CLARITY_LOG_DIR` | Overrides the log directory |
-| `CLARITY_VERBOSE` | Set to `'true'` to enable verbose mode |
+| `TS_LOGS_LOG_DIR` | Overrides the log directory |
+| `TS_LOGS_VERBOSE` | Set to `'true'` to enable verbose mode |
 
 ## API Reference
 
@@ -100,7 +100,7 @@ You can use environment variables to override configuration:
 The loaded configuration object:
 
 ```ts
-import { config } from 'clarity'
+import { config } from 'ts-logs'
 
 // Example usage
 const logger = new Logger('myapp', {
@@ -114,7 +114,7 @@ const logger = new Logger('myapp', {
 The default configuration object:
 
 ```ts
-import { defaultConfig } from 'clarity'
+import { defaultConfig } from 'ts-logs'
 
 // Example: Create a custom config based on defaults
 const customConfig = {
@@ -126,13 +126,13 @@ const customConfig = {
 
 ## Custom Configuration File
 
-You can create a `clarity.config.js` or `clarity.config.ts` file in your project root to customize the configuration:
+You can create a `ts-logs.config.js` or `ts-logs.config.ts` file in your project root to customize the configuration:
 
 ```ts
-// clarity.config.ts
-import type { ClarityConfig } from 'clarity'
+// ts-logs.config.ts
+import type { TsLogsConfig } from 'ts-logs'
 
-const config: Partial<ClarityConfig> = {
+const config: Partial<TsLogsConfig> = {
   level: 'debug',
   format: 'json',
   logDirectory: './custom-logs',

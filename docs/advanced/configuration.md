@@ -1,10 +1,10 @@
 # Advanced Configuration
 
-Clarity offers detailed configuration options to fine-tune logging behavior for various environments and use cases. This guide explains advanced configuration strategies and techniques.
+ts-logs offers detailed configuration options to fine-tune logging behavior for various environments and use cases. This guide explains advanced configuration strategies and techniques.
 
 ## Configuration Layers
 
-Clarity implements a layered configuration system:
+ts-logs implements a layered configuration system:
 
 1. **Default configuration** - Sensible defaults that work out of the box
 2. **Environment variables** - Override defaults through environment settings
@@ -15,13 +15,13 @@ This layered approach allows for global settings while enabling customization fo
 
 ## Using Configuration Files
 
-Clarity uses [bunfig](https://github.com/wobsoriano/bunfig) to support multiple configuration file formats:
+ts-logs uses [bunfig](https://github.com/wobsoriano/bunfig) to support multiple configuration file formats:
 
 ```ts
-// clarity.config.ts
-import type { ClarityConfig } from 'clarity'
+// ts-logs.config.ts
+import type { TsLogsConfig } from 'ts-logs'
 
-const config: Partial<ClarityConfig> = {
+const config: Partial<TsLogsConfig> = {
   level: 'debug',
   format: 'json',
   rotation: {
@@ -36,14 +36,14 @@ export default config
 
 ### Supported File Types
 
-- TypeScript: `clarity.config.ts`
-- JavaScript: `clarity.config.js`
-- JSON: `clarity.config.json`
-- Package.json: Include a `clarity` property
+- TypeScript: `ts-logs.config.ts`
+- JavaScript: `ts-logs.config.js`
+- JSON: `ts-logs.config.json`
+- Package.json: Include a `ts-logs` property
 
 ### Configuration File Location
 
-Clarity automatically searches for configuration files in:
+ts-logs automatically searches for configuration files in:
 
 1. Current working directory
 2. Project root directory
@@ -51,26 +51,26 @@ Clarity automatically searches for configuration files in:
 
 ## Environment Variables
 
-Environment variables provide a way to configure Clarity without modifying code:
+Environment variables provide a way to configure ts-logs without modifying code:
 
 ```bash
 # Set log level
-export CLARITY*LOG*LEVEL=debug
+export TS_LOGS_LEVEL=debug
 
 # Set log directory
-export CLARITY*LOG*DIR=/var/log/myapp
+export TS_LOGS_LOG_DIR=/var/log/myapp
 
 # Enable verbose mode
-export CLARITY*VERBOSE=true
+export TS_LOGS_VERBOSE=true
 
 # Disable colored output
-export CLARITY*COLORS=false
+export TS_LOGS_COLORS=false
 
 # Set output format
-export CLARITY*FORMAT=json
+export TS_LOGS_FORMAT=json
 
 # Disable timestamps
-export CLARITY*TIMESTAMP=false
+export TS_LOGS_TIMESTAMP=false
 ```
 
 Environment variables take precedence over configuration files.
@@ -80,7 +80,7 @@ Environment variables take precedence over configuration files.
 For applications that need to change logging behavior at runtime:
 
 ```ts
-import { config as globalConfig, Logger } from 'clarity'
+import { config as globalConfig, Logger } from 'ts-logs'
 
 // Create logger with initial configuration
 const logger = new Logger('app', {
@@ -100,10 +100,10 @@ function updateGlobalConfig(newConfig) {
 
 ## Environment-Specific Configuration
 
-Configure Clarity differently based on the runtime environment:
+Configure ts-logs differently based on the runtime environment:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import { isDevelopment, isProduction, isTest } from './env-helpers'
 
 // Base config
@@ -150,14 +150,14 @@ const logger = new Logger('app', {
 ### Complete Configuration Example
 
 ```ts
-import type { ClarityConfig } from 'clarity'
+import type { TsLogsConfig } from 'ts-logs'
 
-const completeConfig: ClarityConfig = {
+const completeConfig: TsLogsConfig = {
   // Log level determines which messages are recorded
   level: 'info',
 
   // Default name for loggers created without explicit names
-  defaultName: 'clarity',
+  defaultName: 'ts-logs',
 
   // Whether to include timestamps in log output
   timestamp: true,
@@ -219,7 +219,7 @@ const completeConfig: ClarityConfig = {
 ### Rotation Configuration
 
 ```ts
-import type { RotationConfig } from 'clarity'
+import type { RotationConfig } from 'ts-logs'
 
 const rotationConfig: RotationConfig = {
   // Time-based rotation options
@@ -260,7 +260,7 @@ const rotationConfig: RotationConfig = {
 ### Extended Logger Options
 
 ```ts
-import type { ExtendedLoggerOptions } from 'clarity'
+import type { ExtendedLoggerOptions } from 'ts-logs'
 
 const loggerOptions: ExtendedLoggerOptions = {
   // Log level
@@ -330,4 +330,4 @@ const loggerOptions: ExtendedLoggerOptions = {
    - Use node-writeable directories in production
    - Consider log management and rotation policies
 
-By mastering these advanced configuration techniques, you can tailor Clarity's behavior to suit your application's specific logging requirements.
+By mastering these advanced configuration techniques, you can tailor ts-logs's behavior to suit your application's specific logging requirements.

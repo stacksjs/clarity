@@ -1,14 +1,14 @@
 # Library Guide
 
-This guide covers everything you need to know about using Clarity as a library in your TypeScript applications.
+This guide covers everything you need to know about using ts-logs as a library in your TypeScript applications.
 
 ## Quick Start
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
-await logger.info('Hello, Clarity!')
+await logger.info('Hello, ts-logs!')
 ```
 
 ## Core Concepts
@@ -18,7 +18,7 @@ await logger.info('Hello, Clarity!')
 The `Logger` class is the main entry point:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Basic logger
 const logger = new Logger('app')
@@ -37,7 +37,7 @@ const authLogger = apiLogger.extend('auth')
 
 ### Log Levels
 
-Clarity supports five log levels, each with its own color and purpose:
+ts-logs supports five log levels, each with its own color and purpose:
 
 ```ts
 // Debug - Gray (Detailed information for debugging)
@@ -211,10 +211,10 @@ catch (error) {
 
 ### Log Rotation
 
-Clarity provides flexible log rotation options to manage log files effectively:
+ts-logs provides flexible log rotation options to manage log files effectively:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Basic rotation with defaults
 const logger = new Logger('app', {
@@ -327,10 +327,10 @@ const logger = new Logger('app', {
 
 ### Encryption
 
-Clarity supports encryption of log files for sensitive data protection:
+ts-logs supports encryption of log files for sensitive data protection:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Create a logger with encryption enabled
 const logger = new Logger('secure-app', {
@@ -355,7 +355,7 @@ const entries = await logger.readLog('path/to/logfile')
 
 #### Key Management
 
-Clarity supports automatic key rotation and management:
+ts-logs supports automatic key rotation and management:
 
 ```ts
 import { Buffer } from 'node:buffer'
@@ -476,7 +476,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 ```ts
 import type { Component } from 'vue'
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 export const MyComponent: Component = {
   setup() {
@@ -497,7 +497,7 @@ export const MyComponent: Component = {
 
 ### Progress Bar
 
-Clarity can display a dynamic progress bar directly in the console for long-running tasks, provided `fancy` mode is enabled and the code is running in a Node.js environment with a TTY.
+ts-logs can display a dynamic progress bar directly in the console for long-running tasks, provided `fancy` mode is enabled and the code is running in a Node.js environment with a TTY.
 
 ```ts
 const logger = new Logger('task-runner', { fancy: true })

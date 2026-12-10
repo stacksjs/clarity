@@ -9,7 +9,7 @@ The format function allows you to create formatted strings with placeholders tha
 ## Usage
 
 ```ts
-import { format } from 'clarity'
+import { format } from 'ts-logs'
 
 // Basic string formatting
 format('Hello, %s!', 'world') // 'Hello, world!'
@@ -56,7 +56,7 @@ Formats a string by replacing placeholders with values.
 ### Basic Example
 
 ```ts
-import { format } from 'clarity'
+import { format } from 'ts-logs'
 
 const name = 'Alice'
 const age = 30
@@ -68,7 +68,7 @@ console.log(message) // 'Hello, my name is Alice and I am 30 years old.'
 ### Object Formatting
 
 ```ts
-import { format } from 'clarity'
+import { format } from 'ts-logs'
 
 const user = { name: 'Bob', role: 'admin' }
 const settings = { theme: 'dark', notifications: true }
@@ -80,7 +80,7 @@ format('User: %j, Settings: %o', user, settings)
 ### Handling Unused Arguments
 
 ```ts
-import { format } from 'clarity'
+import { format } from 'ts-logs'
 
 format('Status:', 'complete', 100, '%')
 // 'Status: complete 100 %'

@@ -1,11 +1,11 @@
 # CLI Guide
 
-Clarity's CLI provides powerful tools for log management, monitoring, and analysis. This guide covers all available commands and their usage.
+ts-logs's CLI provides powerful tools for log management, monitoring, and analysis. This guide covers all available commands and their usage.
 
 ## Quick Reference
 
 ```bash
-clarity <command> [options]
+ts-logs <command> [options]
 
 Commands:
   watch    Monitor logs in real-time
@@ -22,7 +22,7 @@ Commands:
 Monitor logs in real-time with powerful filtering:
 
 ```bash
-clarity watch [options]
+ts-logs watch [options]
 
 Options:
   --level <level>     Filter by log level (debug|info|warning|error)
@@ -34,16 +34,16 @@ Options:
 
 Examples:
 # Watch all error logs
-clarity watch --level error
+ts-logs watch --level error
 
 # Watch specific domain with JSON output
-clarity watch --name "api:auth" --json
+ts-logs watch --name "api:auth" --json
 
 # Watch multiple patterns
-clarity watch --name "api:*,db:*" --level warning
+ts-logs watch --name "api:*,db:*" --level warning
 
 # Watch with timestamp and colors
-clarity watch --timestamp --color
+ts-logs watch --timestamp --color
 ```
 
 ## Log Command
@@ -51,7 +51,7 @@ clarity watch --timestamp --color
 Send log messages directly from the CLI:
 
 ```bash
-clarity log <message> [options]
+ts-logs log <message> [options]
 
 Options:
   --level <level>    Log level (default: info)
@@ -61,13 +61,13 @@ Options:
 
 Examples:
 # Simple log message
-clarity log "Deployment started"
+ts-logs log "Deployment started"
 
 # Error with metadata
-clarity log "Deploy failed" --level error --meta '{"env":"prod","version":"1.2.3"}'
+ts-logs log "Deploy failed" --level error --meta '{"env":"prod","version":"1.2.3"}'
 
 # Domain-specific logging
-clarity log "Cache cleared" --name "system:cache" --level info
+ts-logs log "Cache cleared" --name "system:cache" --level info
 ```
 
 ## Export Command
@@ -75,7 +75,7 @@ clarity log "Cache cleared" --name "system:cache" --level info
 Export logs with flexible filtering and formatting:
 
 ```bash
-clarity export [options]
+ts-logs export [options]
 
 Options:
   --format <format>   Output format (json|text|csv)
@@ -88,16 +88,16 @@ Options:
 
 Examples:
 # Export all errors to JSON
-clarity export --level error --format json --output errors.json
+ts-logs export --level error --format json --output errors.json
 
 # Export specific date range
-clarity export --start 2024-01-01 --end 2024-01-31 --output january-logs.json
+ts-logs export --start 2024-01-01 --end 2024-01-31 --output january-logs.json
 
 # Export with compression
-clarity export --output logs.json.gz --compress
+ts-logs export --output logs.json.gz --compress
 
 # Export specific domains
-clarity export --name "api:*" --format csv --output api-logs.csv
+ts-logs export --name "api:*" --format csv --output api-logs.csv
 ```
 
 ## Tail Command
@@ -105,7 +105,7 @@ clarity export --name "api:*" --format csv --output api-logs.csv
 View and follow log output:
 
 ```bash
-clarity tail [options]
+ts-logs tail [options]
 
 Options:
   --lines <n>        Number of lines (default: 10)
@@ -116,13 +116,13 @@ Options:
 
 Examples:
 # Show last 50 lines and follow
-clarity tail --lines 50 --follow
+ts-logs tail --lines 50 --follow
 
 # Follow error logs with color
-clarity tail --level error --follow --color
+ts-logs tail --level error --follow --color
 
 # Follow specific domain
-clarity tail --name "api:auth" --follow
+ts-logs tail --name "api:auth" --follow
 ```
 
 ## Search Command
@@ -130,7 +130,7 @@ clarity tail --name "api:auth" --follow
 Search through logs with powerful filtering:
 
 ```bash
-clarity search <pattern> [options]
+ts-logs search <pattern> [options]
 
 Options:
   --level <level>      Filter by log level
@@ -142,16 +142,16 @@ Options:
 
 Examples:
 # Search for errors
-clarity search "connection failed" --level error
+ts-logs search "connection failed" --level error
 
 # Search with date range
-clarity search "deploy" --start 2024-01-01 --end 2024-01-31
+ts-logs search "deploy" --start 2024-01-01 --end 2024-01-31
 
 # Search with context
-clarity search "exception" --context 5
+ts-logs search "exception" --context 5
 
 # Complex search
-clarity search "timeout" --name "api:*" --level error --case-sensitive
+ts-logs search "timeout" --name "api:*" --level error --case-sensitive
 ```
 
 ## Clear Command
@@ -159,7 +159,7 @@ clarity search "timeout" --name "api:*" --level error --case-sensitive
 Manage log history:
 
 ```bash
-clarity clear [options]
+ts-logs clear [options]
 
 Options:
   --level <level>    Clear specific log level
@@ -170,21 +170,21 @@ Options:
 
 Examples:
 # Clear old logs
-clarity clear --before 2024-01-01
+ts-logs clear --before 2024-01-01
 
 # Clear specific logger
-clarity clear --name "temp:*"
+ts-logs clear --name "temp:*"
 
 # Clear with dry run
-clarity clear --before 2024-01-01 --dry-run
+ts-logs clear --before 2024-01-01 --dry-run
 ```
 
 ## Config Command
 
-Manage Clarity configuration:
+Manage ts-logs configuration:
 
 ```bash
-clarity config <action> [options]
+ts-logs config <action> [options]
 
 Actions:
   get     Get config value
@@ -199,16 +199,16 @@ Options:
 
 Examples:
 # View all settings
-clarity config list
+ts-logs config list
 
 # Get specific setting
-clarity config get maxLogSize
+ts-logs config get maxLogSize
 
 # Update setting
-clarity config set --key level --value debug
+ts-logs config set --key level --value debug
 
 # Reset configuration
-clarity config reset
+ts-logs config reset
 ```
 
 ## Global Options
@@ -216,7 +216,7 @@ clarity config reset
 These options work with all commands:
 
 ```bash
-clarity [command] [options]
+ts-logs [command] [options]
 
 Global Options:
   --config <file>    Use specific config file
@@ -232,18 +232,11 @@ Global Options:
 The CLI respects these environment variables:
 
 ```bash
-# General Settings
-CLARITY*CONFIG=/path/to/config.json  # Custom config file
-CLARITY*LOG*LEVEL=debug             # Default log level
-CLARITY*NO*COLOR=1                  # Disable colors
-
-# Filtering
-CLARITY*FILTER*LEVEL=error         # Default level filter
-CLARITY*FILTER*NAME="api:*"        # Default name filter
-
-# Output
-CLARITY*JSON=1                     # Default to JSON output
-CLARITY_TIMESTAMP=1               # Include timestamps
+TS_LOGS_LEVEL=debug        # Default log level
+TS_LOGS_LOG_DIR=/logs      # Log directory
+TS_LOGS_COLORS=false       # Disable colors
+TS_LOGS_FORMAT=json        # Output format
+TS_LOGS_TIMESTAMP=true     # Include timestamps
 ```
 
 ## Tips & Tricks
@@ -252,28 +245,28 @@ CLARITY_TIMESTAMP=1               # Include timestamps
 
    ```bash
 # Pipe search results to export
-   clarity search "error" | clarity export --output errors.json
+   ts-logs search "error" | ts-logs export --output errors.json
 
 # Watch filtered logs
-   clarity watch --level error --name "api:*" | grep "timeout"
+   ts-logs watch --level error --name "api:*" | grep "timeout"
    ```
 
 2. **Automated Monitoring**
 
    ```bash
 # Watch and notify on errors
-   clarity watch --level error --json | jq -r '.message' | xargs -I {} notify-send "Error: {}"
+   ts-logs watch --level error --json | jq -r '.message' | xargs -I {} notify-send "Error: {}"
    ```
 
 3. **Log Rotation Management**
 
    ```bash
 # Clear old logs daily
-   0 0 * * * clarity clear --before "$(date -d '7 days ago' -I)" --force
+   0 0 * * * ts-logs clear --before "$(date -d '7 days ago' -I)" --force
    ```
 
 ## Next Steps
 
 - Check out the [Configuration Guide](./config) for setup options
 - See the [Library Guide](./library) for programmatic usage
-- Visit our [GitHub](https://github.com/stacksjs/clarity) for more examples
+- Visit our [GitHub](https://github.com/stacksjs/ts-logs) for more examples

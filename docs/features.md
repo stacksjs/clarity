@@ -1,12 +1,12 @@
 # Features
 
-Clarity is a powerful logging and debugging library designed to enhance your development workflow with a wide range of features.
+ts-logs is a powerful logging and debugging library designed to enhance your development workflow with a wide range of features.
 
 ## Core Features
 
 ### 🚀 High-Performance Logging
 
-Clarity provides high-performance logging with minimal overhead, making it suitable for both development and production environments. It uses stream-based output and efficient formatting to ensure your logs don't become a bottleneck.
+ts-logs provides high-performance logging with minimal overhead, making it suitable for both development and production environments. It uses stream-based output and efficient formatting to ensure your logs don't become a bottleneck.
 
 ### 🎯 Domain-Specific Namespaces
 
@@ -37,11 +37,11 @@ const logger = new Logger('app', {
 
 ### 🔄 Automatic Log Rotation & Cleanup
 
-Clarity handles log file management automatically by rotating logs based on size, time intervals, or custom conditions. Configure rotation frequency, compression, and cleanup policies to maintain your logs without manual intervention.
+ts-logs handles log file management automatically by rotating logs based on size, time intervals, or custom conditions. Configure rotation frequency, compression, and cleanup policies to maintain your logs without manual intervention.
 
 ### 🔐 Encrypted Log Storage
 
-Secure sensitive log data with built-in encryption support. Clarity can encrypt your log files and manage encryption keys with automatic rotation for enhanced security.
+Secure sensitive log data with built-in encryption support. ts-logs can encrypt your log files and manage encryption keys with automatic rotation for enhanced security.
 
 ## Output & Formatting
 
@@ -51,7 +51,7 @@ Improve readability with color-coded log output that distinguishes between diffe
 
 ### 📊 Multiple Log Levels
 
-Clarity supports multiple log levels - `debug`, `info`, `success`, `warn`, `error` - letting you control verbosity and filter logs based on importance.
+ts-logs supports multiple log levels - `debug`, `info`, `success`, `warn`, `error` - letting you control verbosity and filter logs based on importance.
 
 ### 🔠 Format String Support
 
@@ -75,11 +75,11 @@ await end() // Outputs: "Starting operation completed in 123ms"
 
 ### 🌐 Universal Platform Support
 
-Clarity works seamlessly in both browser and server environments, with automatic detection and environment-specific optimizations.
+ts-logs works seamlessly in both browser and server environments, with automatic detection and environment-specific optimizations.
 
 ### 🛠️ CLI & Library Access
 
-Use Clarity programmatically as a library or via the command-line interface for log viewing, searching, and management.
+Use ts-logs programmatically as a library or via the command-line interface for log viewing, searching, and management.
 
 ### 💻 First-Class TypeScript Support
 
@@ -87,6 +87,6 @@ Enjoy comprehensive type definitions and a fully typed API that provides code co
 
 ### 📦 Lightweight Footprint
 
-Clarity has zero external dependencies and a minimal footprint, making it suitable for any project size.
+ts-logs has zero external dependencies and a minimal footprint, making it suitable for any project size.
 
 For more detailed information about specific features, explore the feature-specific pages in the sidebar.

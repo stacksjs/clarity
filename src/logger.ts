@@ -1,4 +1,4 @@
-import type { ClarityConfig, EncryptionConfig, Formatter, LogEntry, LoggerOptions, LogLevel, RotationConfig } from './types'
+import type { TsLogsConfig, EncryptionConfig, Formatter, LogEntry, LoggerOptions, LogLevel, RotationConfig } from './types'
 import { Buffer } from 'node:buffer'
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
 import { closeSync, createReadStream, createWriteStream, existsSync, fsyncSync, openSync, writeFileSync } from 'node:fs'
@@ -80,7 +80,7 @@ export class Logger {
   private timestampPosition: 'left' | 'right'
   private environment: string // Environment prefix for log entries
 
-  readonly config: ClarityConfig
+  readonly config: TsLogsConfig
   readonly options: ExtendedLoggerOptions
   readonly formatter: Formatter
   readonly timers: Set<BunTimer> = new Set()
@@ -1532,7 +1532,7 @@ export class Logger {
     }
   }
 
-  getConfig(): ClarityConfig {
+  getConfig(): TsLogsConfig {
     return this.config
   }
 

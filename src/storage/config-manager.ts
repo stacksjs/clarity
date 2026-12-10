@@ -1,8 +1,8 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
-const CONFIG_FILE = join(homedir(), '.clarity', 'config.json')
+const CONFIG_FILE = join(homedir(), '.ts-logs', 'config.json')
 
 export interface ConfigManager {
   initialize: () => Promise<void>
@@ -48,6 +48,7 @@ class ConfigManagerImpl implements ConfigManager {
   }
 
   async save(): Promise<void> {
+    await mkdir(dirname(CONFIG_FILE), { recursive: true })
     await writeFile(CONFIG_FILE, JSON.stringify(this.config, null, 2))
   }
 }

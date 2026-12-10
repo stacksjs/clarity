@@ -1,14 +1,14 @@
-<p align="center"><img src="https://github.com/stacksjs/clarity/blob/main/.github/art/cover.jpg?raw=true" alt="Social Card of this repo"></p>
+<p align="center"><img src="https://github.com/stacksjs/ts-logs/blob/main/.github/art/cover.jpg?raw=true" alt="Social Card of this repo"></p>
 
-# Introduction to Clarity
+# Introduction to ts-logs
 
-Clarity is a modern logging & debugging solution for TypeScript applications, designed to make development easier and production monitoring more powerful. Whether you're building a small application or a large-scale system, Clarity provides the tools you need for effective logging and debugging.
+ts-logs is a modern logging & debugging solution for TypeScript applications, designed to make development easier and production monitoring more powerful. Whether you're building a small application or a large-scale system, ts-logs provides the tools you need for effective logging and debugging.
 
 ## Key Features
 
 ### 🎨 Beautiful Colored Output
 
-Clarity automatically color-codes your logs for instant readability:
+ts-logs automatically color-codes your logs for instant readability:
 
 ```ts
 const logger = new Logger('app')
@@ -115,14 +115,14 @@ Monitor and manage logs from the command line:
 
 ```bash
 # Real-time log watching
-clarity watch --level error --name "api:*"
+ts-logs watch --level error --name "api:*"
 
 # Search through logs
-clarity search "connection failed" --level error
+ts-logs search "connection failed" --level error
 
 # Export & analyze
-clarity export --format json --output logs.json
-clarity tail --lines 50 --follow
+ts-logs export --format json --output logs.json
+ts-logs tail --lines 50 --follow
 ```
 
 ## Getting Started
@@ -130,15 +130,15 @@ clarity tail --lines 50 --follow
 1. **Installation**
 
    ```bash
-   bun install clarity
+   bun install ts-logs
 # or
-   npm install clarity
+   npm install ts-logs
    ```
 
 2. **Basic Setup**
 
    ```ts
-   import { Logger } from 'clarity'
+   import { Logger } from 'ts-logs'
 
    const logger = new Logger('app', {
      level: 'debug',
@@ -163,13 +163,13 @@ clarity tail --lines 50 --follow
 
 ## Stargazers
 
-[![Stargazers over time](https://starchart.cc/stacksjs/clarity.svg?variant=adaptive)](https://starchart.cc/stacksjs/clarity)
+[![Stargazers over time](https://starchart.cc/stacksjs/ts-logs.svg?variant=adaptive)](https://starchart.cc/stacksjs/ts-logs)
 
 ## Community & Support
 
-- [GitHub Discussions](https://github.com/stacksjs/clarity/discussions) for questions & help
+- [GitHub Discussions](https://github.com/stacksjs/ts-logs/discussions) for questions & help
 - [Discord Community](https://stacksjs.com/discord) for real-time chat
-- [GitHub Issues](https://github.com/stacksjs/clarity/issues) for bugs & feature requests
+- [GitHub Issues](https://github.com/stacksjs/ts-logs/issues) for bugs & feature requests
 
 ## Contributing
 
@@ -193,14 +193,14 @@ We would like to extend our thanks to the following sponsors for funding Stacks 
 - [debug](https://github.com/debug-js/debug)
 - [@open-draft/logger](https://github.com/open-draft/logger)
 - [Chris Breuer](https://github.com/chrisbbreuer)
-- [All Contributors](https://github.com/stacksjs/clarity/contributors)
+- [All Contributors](https://github.com/stacksjs/ts-logs/contributors)
 
 ## License
 
-The MIT License (MIT). Please see [LICENSE](https://github.com/stacksjs/clarity/blob/main/LICENSE.md) for more information.
+The MIT License (MIT). Please see [LICENSE](https://github.com/stacksjs/ts-logs/blob/main/LICENSE.md) for more information.
 
 Made with 💙
 
 <!-- Badges -->
 
-<!-- [codecov-src]: https://img.shields.io/codecov/c/gh/stacksjs/clarity/main?style=flat-square
+<!-- [codecov-src]: https://img.shields.io/codecov/c/gh/stacksjs/ts-logs/main?style=flat-square

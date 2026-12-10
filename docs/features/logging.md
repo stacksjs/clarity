@@ -1,10 +1,10 @@
 # Logging
 
-Clarity provides a comprehensive logging system with multiple levels, namespaces, and formatting options to help you effectively monitor and debug your applications.
+ts-logs provides a comprehensive logging system with multiple levels, namespaces, and formatting options to help you effectively monitor and debug your applications.
 
 ## Log Levels
 
-Clarity supports five log levels, each with a distinct purpose and visual styling:
+ts-logs supports five log levels, each with a distinct purpose and visual styling:
 
 | Level | Method | Description | Color |
 |-------|--------|-------------|-------|
@@ -19,7 +19,7 @@ Each level can be enabled or disabled independently through configuration, allow
 ## Basic Usage
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -78,7 +78,7 @@ logger.setEnabled(true) // Re-enable logging
 
 ## Fancy Console Output
 
-Clarity provides fancy console output options for improved readability:
+ts-logs provides fancy console output options for improved readability:
 
 ```ts
 const logger = new Logger('app', { fancy: true })
@@ -103,7 +103,7 @@ progress.finish('All files processed')
 
 ## Asynchronous Logging
 
-All Clarity logging methods return Promises, allowing for proper async/await handling:
+All ts-logs logging methods return Promises, allowing for proper async/await handling:
 
 ```ts
 async function processData() {
@@ -123,7 +123,7 @@ async function processData() {
 
 ## Environment-Specific Behavior
 
-Clarity automatically detects the current environment and adjusts its behavior:
+ts-logs automatically detects the current environment and adjusts its behavior:
 
 ```ts
 // Server-side: writes to log files with ANSI colors in terminal
@@ -133,7 +133,7 @@ Clarity automatically detects the current environment and adjusts its behavior:
 
 ## Markdown-enhanced Messages
 
-Clarity can interpret lightweight Markdown in your log messages for improved readability in the console, while keeping raw Markdown in log files.
+ts-logs can interpret lightweight Markdown in your log messages for improved readability in the console, while keeping raw Markdown in log files.
 
 - **Supported syntax (console styling):**
   - Links: `[text](url)`

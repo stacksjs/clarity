@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@stacksjs/clarity",
+      "name": "ts-logs",
       "dependencies": {
         "bunfig": "^0.15.6",
       },

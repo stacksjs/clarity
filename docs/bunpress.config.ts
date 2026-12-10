@@ -21,11 +21,11 @@ const config: BunPressOptions = {
         { text: 'Stacks Framework', link: 'https://stacksjs.org' },
       ],
     },
-    { text: 'GitHub', link: 'https://github.com/stacksjs/clarity' },
+    { text: 'GitHub', link: 'https://github.com/stacksjs/ts-logs' },
   ],
 
   markdown: {
-    title: 'Clarity - Modern TypeScript Logging',
+    title: 'ts-logs - Modern TypeScript Logging',
     meta: {
       description: 'A modern logging & debugging solution for TypeScript applications. Beautiful output, performance tracking, and production-ready features.',
       author: 'Stacks.js',

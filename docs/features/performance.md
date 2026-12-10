@@ -1,13 +1,13 @@
 # Performance Tracking
 
-Clarity includes built-in performance tracking capabilities that help you measure and monitor the execution time of operations in your application.
+ts-logs includes built-in performance tracking capabilities that help you measure and monitor the execution time of operations in your application.
 
 ## Basic Timing
 
 The `time()` method starts a timer and returns a function that, when called, logs the elapsed time:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('performance')
 
@@ -64,9 +64,9 @@ progress.finish('All files processed successfully')
 
 ### Loading / Progress Demo
 
-For a smooth, GPU-accelerated terminal rendering experience, we recommend using [Ghostty](https://ghostty.org/). The following demo shows Clarity's progress output in Ghostty:
+For a smooth, GPU-accelerated terminal rendering experience, we recommend using [Ghostty](https://ghostty.org/). The following demo shows ts-logs's progress output in Ghostty:
 
-![Clarity progress in Ghostty](https://dummyimage.com/1200x400/0a0abc/ffffff&text=Clarity+progress+in+Ghostty)
+![ts-logs progress in Ghostty](https://dummyimage.com/1200x400/0a0abc/ffffff&text=ts-logs+progress+in+Ghostty)
 
 To use your own GIF, add it at `docs/public/images/progress-ghostty.gif` and replace the placeholder URL above with `/images/progress-ghostty.gif`.
 
@@ -99,7 +99,7 @@ await logger.success('Application initialized')
 
 ## Integration with Monitoring
 
-Clarity's performance tracking can be integrated with external monitoring systems:
+ts-logs's performance tracking can be integrated with external monitoring systems:
 
 ```ts
 const logger = new Logger('metrics')
@@ -115,4 +115,4 @@ const elapsed = await end()
 metricsSystem.recordLatency('api.request', elapsed)
 ```
 
-Performance tracking is a key part of understanding your application's behavior. Combine it with Clarity's other logging features for comprehensive application insights.
+Performance tracking is a key part of understanding your application's behavior. Combine it with ts-logs's other logging features for comprehensive application insights.

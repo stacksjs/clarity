@@ -1,4 +1,4 @@
-import type { ClarityConfig, Formatter, LogEntry } from '../types'
+import type { TsLogsConfig, Formatter, LogEntry } from '../types'
 import process from 'node:process'
 import { format } from '../format'
 
@@ -191,10 +191,10 @@ function formatStack(stack: string, forFile: boolean = false): string {
 }
 
 export class PrettyFormatter implements Formatter {
-  private config: ClarityConfig
+  private config: TsLogsConfig
   private terminalWidth: number
 
-  constructor(config: ClarityConfig) {
+  constructor(config: TsLogsConfig) {
     this.config = config
     // Use sensible default if terminalWidth not specified in config
     this.terminalWidth = DEFAULT_TERMINAL_WIDTH

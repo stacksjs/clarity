@@ -13,8 +13,8 @@ temp
 docs/.vitepress/cache
 test-logs
 test-logs-*
-bin/clarity
-bin/clarity*
+bin/ts-logs
+bin/ts-logs*
 .zed
 .cursor
 pantry

@@ -6,7 +6,7 @@
 <!-- [![npm downloads][npm-downloads-src]][npm-downloads-href] -->
 <!-- [![Codecov][codecov-src]][codecov-href] -->
 
-# clarity
+# ts-logs
 
 > A modern `debug` client for TypeScript, offering powerful logging capabilities with colored output, performance tracking, log rotation, and both CLI & library support.
 
@@ -34,7 +34,7 @@
 
 ## Ghostty support
 
-Clarity detects modern terminals like Ghostty and emits OSC 8 hyperlinks and optional terminal titles for a better UX.
+ts-logs detects modern terminals like Ghostty and emits OSC 8 hyperlinks and optional terminal titles for a better UX.
 
 - Hyperlinks (OSC 8)
   - Markdown-style links in messages like `[docs](https://ghostty.org/docs)` render as clickable links in Ghostty and other capable terminals.
@@ -45,34 +45,47 @@ Clarity detects modern terminals like Ghostty and emits OSC 8 hyperlinks and opt
   - You can set the window/tab title when running in a TTY:
 
   ```ts
-  import { Logger } from '@stacksjs/clarity'
+  import { Logger } from 'ts-logs'
   const logger = new Logger('build')
-  logger.setTerminalTitle('Clarity • Build running')
+  logger.setTerminalTitle('ts-logs • Build running')
   ```
 
 - Detection
   - Ghostty is detected via `TERM_PROGRAM=Ghostty`.
   - Other terminals with OSC 8 support are detected heuristically (`TERM_PROGRAM=iTerm.app|WezTerm|vscode`, `VTE_VERSION>=5000`, Windows Terminal, kitty, etc.).
 
-If your terminal doesn’t support OSC 8 or styling is disabled, Clarity falls back to plain text without underlines or clickable links.
+If your terminal doesn’t support OSC 8 or styling is disabled, ts-logs falls back to plain text without underlines or clickable links.
 
 ## Install
 
 ```bash
-bun add @stacksjs/clarity
-npm install @stacksjs/clarity
+bun add ts-logs
+npm install ts-logs
 ```
+
+## Migrating from Clarity
+
+Replace `@stacksjs/clarity` with `ts-logs` in dependencies and imports, and use
+the `ts-logs` CLI command. Rename `clarity.config.ts` (or `.js` / `.json`) to
+`ts-logs.config.ts` (or `.js` / `.json`), and rename a `clarity` configuration
+key in `package.json` to `ts-logs`. The `logging` config alias is unchanged.
+
+Update `ClarityConfig` / `ClarityOptions` imports to `TsLogsConfig` /
+`TsLogsOptions`, and replace `CLARITY_LOG_DIR` with `TS_LOGS_LOG_DIR`.
+To retain saved CLI settings, copy `~/.clarity/config.json` to
+`~/.ts-logs/config.json` after creating the new directory. Existing log files
+remain in the configured log directory (`./logs` by default).
 
 ## Get Started
 
-There are two ways of using clarity: _as a library or as a CLI._
+There are two ways of using ts-logs: _as a library or as a CLI._
 
 ### Library
 
 Given the npm package is installed:
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 // Configure the logger
 const logger = new Logger('parser', {
@@ -122,7 +135,7 @@ _To learn more about the Library usage, please refer to the [Library documentati
 #### Basic Logging with Different Levels
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -137,7 +150,7 @@ await logger.error('Failed to connect to database')
 #### Performance Tracking
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('performance')
 
@@ -158,7 +171,7 @@ await Promise.all([
 #### Domain-Specific Logging
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('api')
 
@@ -175,7 +188,7 @@ await cacheLogger.debug('Cache miss') // [api:cache] Cache miss
 #### Advanced Configuration
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   // Log level and format
@@ -203,7 +216,7 @@ const logger = new Logger('app', {
 #### Structured Logging
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('api', { format: 'json' })
 
@@ -234,7 +247,7 @@ catch (error) {
 #### Conditional Logging
 
 ```ts
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app')
 
@@ -255,40 +268,40 @@ if (logger.shouldLog('debug')) {
 
 ```bash
 # Watch logs in real-time
-clarity watch --level debug --name "parser:_"
-clarity watch --json --timestamp
+ts-logs watch --level debug --name "parser:_"
+ts-logs watch --json --timestamp
 
 # Log a one-off message
-clarity log "Starting deployment" --level info --name "deploy"
+ts-logs log "Starting deployment" --level info --name "deploy"
 
 # Export logs to a file
-clarity export --format json --output logs.json --level error
-clarity export --start 2024-01-01 --end 2024-01-31
+ts-logs export --format json --output logs.json --level error
+ts-logs export --start 2024-01-01 --end 2024-01-31
 
 # Show and follow last N lines
-clarity tail --lines 50 --level error --follow
-clarity tail --name "api:_"
+ts-logs tail --lines 50 --level error --follow
+ts-logs tail --name "api:_"
 
 # Search through logs
-clarity search "error connecting to database" --level error
-clarity search "deployment" --start 2024-01-01 --case-sensitive
+ts-logs search "error connecting to database" --level error
+ts-logs search "deployment" --start 2024-01-01 --case-sensitive
 
 # Clear log history
-clarity clear --level debug --before 2024-01-01
-clarity clear --name "temp:_"
+ts-logs clear --level debug --before 2024-01-01
+ts-logs clear --name "temp:_"
 
 # Configure log rotation
-clarity config set --key maxLogSize --value 5242880  # 5MB
-clarity config set --key maxLogFiles --value 10
-clarity config set --key compressLogs --value true
+ts-logs config set --key maxLogSize --value 5242880  # 5MB
+ts-logs config set --key maxLogFiles --value 10
+ts-logs config set --key compressLogs --value true
 
 # Other configuration
-clarity config set --level debug
-clarity config list
+ts-logs config set --level debug
+ts-logs config list
 
 # Utility commands
-clarity --help    # Show help information
-clarity --version # Show version number
+ts-logs --help    # Show help information
+ts-logs --version # Show version number
 ```
 
 All commands support the following common options:
@@ -305,18 +318,18 @@ All commands support the following common options:
 - `tail`: Show and optionally follow the last N lines of logs
 - `search`: Search through logs using patterns with date range and case sensitivity options
 - `clear`: Clear log history with level, name, and date filtering
-- `config`: Manage clarity configuration (get, set, list)
+- `config`: Manage ts-logs configuration (get, set, list)
 
 _To learn more about the CLI usage, please refer to the [CLI documentation](https://stacks-clarity.netlify.app/cli)._
 
 ## Configuration
 
-Clarity can be configured programmatically, using environment variables, or through the CLI:
+ts-logs can be configured programmatically, using environment variables, or through the CLI:
 
 ### Programmatic Configuration
 
 ```typescript
-import { Logger } from '@stacksjs/clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   // Log Levels
@@ -338,7 +351,7 @@ const logger = new Logger('app', {
   },
 
   encrypt: true,
-  logDirectory: '~/.clarity/logs',
+  logDirectory: '~/.ts-logs/logs',
 })
 ```
 
@@ -359,8 +372,8 @@ LOG_LEVEL=error # show only errors
 
 ```bash
 # Configure logging
-clarity config set --key level --value debug
-clarity config set --key maxLogSize --value 5242880 # 5MB
+ts-logs config set --key level --value debug
+ts-logs config set --key maxLogSize --value 5242880 # 5MB
 ```
 
 ## Testing
@@ -371,7 +384,7 @@ bun test
 
 ## Changelog
 
-Please see our [releases](https://github.com/stacksjs/clarity/releases) page for more information on what has changed recently.
+Please see our [releases](https://github.com/stacksjs/ts-logs/releases) page for more information on what has changed recently.
 
 ## Contributing
 
@@ -381,7 +394,7 @@ Please see [CONTRIBUTING](https://github.com/stacksjs/stacks/blob/main/.github/C
 
 For help, discussion about best practices, or any other conversation that would benefit from being searchable:
 
-[Discussions on GitHub](https://github.com/stacksjs/clarity/discussions)
+[Discussions on GitHub](https://github.com/stacksjs/ts-logs/discussions)
 
 For casual chit-chat with others using this package:
 
@@ -389,7 +402,7 @@ For casual chit-chat with others using this package:
 
 ## Postcardware
 
-“Software that is free, but hopes for a postcard.” We love receiving postcards from around the world showing where `clarity` is being used! We showcase them on our website too.
+“Software that is free, but hopes for a postcard.” We love receiving postcards from around the world showing where `ts-logs` is being used! We showcase them on our website too.
 
 Our address: Stacks.js, 12665 Village Ln #2306, Playa Vista, CA 90094, United States 🌎
 
@@ -405,19 +418,19 @@ We would like to extend our thanks to the following sponsors for funding Stacks 
 - [debug](https://github.com/debug-js/debug)
 - [@open-draft/logger](https://github.com/open-draft/logger)
 - [Chris Breuer](https://github.com/chrisbbreuer)
-- [All Contributors](https://github.com/stacksjs/clarity/contributors)
+- [All Contributors](https://github.com/stacksjs/ts-logs/contributors)
 
 ## License
 
-The MIT License (MIT). Please see [LICENSE](https://github.com/stacksjs/clarity/blob/main/LICENSE.md) for more information.
+The MIT License (MIT). Please see [LICENSE](https://github.com/stacksjs/ts-logs/blob/main/LICENSE.md) for more information.
 
 Made with 💙
 
 <!-- Badges -->
-[npm-version-src]: https://img.shields.io/npm/v/@stacksjs/clarity?style=flat-square
-[npm-version-href]: https://npmjs.com/package/@stacksjs/clarity
-[github-actions-src]: https://img.shields.io/github/actions/workflow/status/stacksjs/clarity/ci.yml?style=flat-square&branch=main
-[github-actions-href]: https://github.com/stacksjs/clarity/actions?query=workflow%3Aci
+[npm-version-src]: https://img.shields.io/npm/v/ts-logs?style=flat-square
+[npm-version-href]: https://npmjs.com/package/ts-logs
+[github-actions-src]: https://img.shields.io/github/actions/workflow/status/stacksjs/ts-logs/ci.yml?style=flat-square&branch=main
+[github-actions-href]: https://github.com/stacksjs/ts-logs/actions?query=workflow%3Aci
 
-<!-- [codecov-src]: https://img.shields.io/codecov/c/gh/stacksjs/clarity/main?style=flat-square
-[codecov-href]: https://codecov.io/gh/stacksjs/clarity -->
+<!-- [codecov-src]: https://img.shields.io/codecov/c/gh/stacksjs/ts-logs/main?style=flat-square
+[codecov-href]: https://codecov.io/gh/stacksjs/ts-logs -->

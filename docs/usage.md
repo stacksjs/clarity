@@ -1,13 +1,13 @@
 # Usage
 
-Clarity offers two powerful ways to manage your logs: as a library in your code or through the CLI. This guide covers both approaches with practical examples.
+ts-logs offers two powerful ways to manage your logs: as a library in your code or through the CLI. This guide covers both approaches with practical examples.
 
 ## Library Usage
 
 ### Basic Setup
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 // Create a logger instance
 const logger = new Logger('app')
@@ -135,18 +135,18 @@ Watch logs as they happen:
 
 ```bash
 # Watch all logs
-clarity watch
+ts-logs watch
 
 # Watch specific log levels
-clarity watch --level error
-clarity watch --level "warn,error"
+ts-logs watch --level error
+ts-logs watch --level "warn,error"
 
 # Watch specific domains
-clarity watch --name "api:*"
-clarity watch --name "api:auth,api:db"
+ts-logs watch --name "api:*"
+ts-logs watch --name "api:auth,api:db"
 
 # With formatting
-clarity watch --json --timestamp
+ts-logs watch --json --timestamp
 ```
 
 ### Log Management
@@ -155,16 +155,16 @@ Search and analyze logs:
 
 ```bash
 # Search logs
-clarity search "error" --level error
-clarity search "failed login" --name "api:auth"
+ts-logs search "error" --level error
+ts-logs search "failed login" --name "api:auth"
 
 # Export logs
-clarity export --format json --output logs.json
-clarity export --start 2024-01-01 --end 2024-01-31
+ts-logs export --format json --output logs.json
+ts-logs export --start 2024-01-01 --end 2024-01-31
 
 # View recent logs
-clarity tail --lines 50 --follow
-clarity tail --level error --name "api:*"
+ts-logs tail --lines 50 --follow
+ts-logs tail --level error --name "api:*"
 ```
 
 ### One-off Logging
@@ -173,13 +173,13 @@ Send logs from scripts or CI/CD:
 
 ```bash
 # Simple logging
-clarity log "Deployment started"
+ts-logs log "Deployment started"
 
 # With metadata
-clarity log "Build completed" --level success --meta '{"version":"1.2.3"}'
+ts-logs log "Build completed" --level success --meta '{"version":"1.2.3"}'
 
 # Domain-specific
-clarity log "Cache cleared" --name "system:cache"
+ts-logs log "Cache cleared" --name "system:cache"
 ```
 
 ## Common Use Cases
@@ -187,7 +187,7 @@ clarity log "Cache cleared" --name "system:cache"
 ### 1. API Server Logging
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 import express from 'express'
 
 const app = express()
@@ -309,7 +309,7 @@ async function fetchData() {
 Enable encryption to protect sensitive log data:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('secure-app', {
   rotation: {
@@ -417,7 +417,7 @@ if (!validation.isValid) {
 Configure your logger with various options:
 
 ```ts
-import { Logger } from 'clarity'
+import { Logger } from 'ts-logs'
 
 const logger = new Logger('app', {
   // Log level
