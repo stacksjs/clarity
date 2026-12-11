@@ -45,7 +45,7 @@ ts-logs detects modern terminals like Ghostty and emits OSC 8 hyperlinks and opt
   - You can set the window/tab title when running in a TTY:
 
   ```ts
-  import { Logger } from 'ts-logs'
+  import { Logger } from '@stacksjs/ts-logs'
   const logger = new Logger('build')
   logger.setTerminalTitle('ts-logs • Build running')
   ```
@@ -59,13 +59,13 @@ If your terminal doesn’t support OSC 8 or styling is disabled, ts-logs falls b
 ## Install
 
 ```bash
-bun add ts-logs
-npm install ts-logs
+bun add @stacksjs/ts-logs
+npm install @stacksjs/ts-logs
 ```
 
 ## Migrating from Clarity
 
-Replace `@stacksjs/clarity` with `ts-logs` in dependencies and imports, and use
+Replace `@stacksjs/clarity` with `@stacksjs/ts-logs` in dependencies and imports, and use
 the `ts-logs` CLI command. Rename `clarity.config.ts` (or `.js` / `.json`) to
 `ts-logs.config.ts` (or `.js` / `.json`), and rename a `clarity` configuration
 key in `package.json` to `ts-logs`. The `logging` config alias is unchanged.
@@ -85,7 +85,7 @@ There are two ways of using ts-logs: _as a library or as a CLI._
 Given the npm package is installed:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Configure the logger
 const logger = new Logger('parser', {
@@ -135,7 +135,7 @@ _To learn more about the Library usage, please refer to the [Library documentati
 #### Basic Logging with Different Levels
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 
@@ -150,7 +150,7 @@ await logger.error('Failed to connect to database')
 #### Performance Tracking
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('performance')
 
@@ -171,7 +171,7 @@ await Promise.all([
 #### Domain-Specific Logging
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('api')
 
@@ -188,7 +188,7 @@ await cacheLogger.debug('Cache miss') // [api:cache] Cache miss
 #### Advanced Configuration
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   // Log level and format
@@ -216,7 +216,7 @@ const logger = new Logger('app', {
 #### Structured Logging
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('api', { format: 'json' })
 
@@ -247,7 +247,7 @@ catch (error) {
 #### Conditional Logging
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 
@@ -329,7 +329,7 @@ ts-logs can be configured programmatically, using environment variables, or thro
 ### Programmatic Configuration
 
 ```typescript
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   // Log Levels
@@ -427,8 +427,8 @@ The MIT License (MIT). Please see [LICENSE](https://github.com/stacksjs/ts-logs/
 Made with 💙
 
 <!-- Badges -->
-[npm-version-src]: https://img.shields.io/npm/v/ts-logs?style=flat-square
-[npm-version-href]: https://npmjs.com/package/ts-logs
+[npm-version-src]: https://img.shields.io/npm/v/@stacksjs/ts-logs?style=flat-square
+[npm-version-href]: https://npmjs.com/package/@stacksjs/ts-logs
 [github-actions-src]: https://img.shields.io/github/actions/workflow/status/stacksjs/ts-logs/ci.yml?style=flat-square&branch=main
 [github-actions-href]: https://github.com/stacksjs/ts-logs/actions?query=workflow%3Aci
 

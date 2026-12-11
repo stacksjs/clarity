@@ -9,36 +9,36 @@ Choose your package manager of choice:
 ::: code-group
 
 ```sh [npm]
-npm install --save-dev ts-logs
-# npm i -d ts-logs
+npm install --save-dev @stacksjs/ts-logs
+# npm i -d @stacksjs/ts-logs
 
 # or, install globally via
-npm i -g ts-logs
+npm i -g @stacksjs/ts-logs
 ```
 
 ```sh [bun]
-bun install --dev ts-logs
-# bun add --dev ts-logs
-# bun i -d ts-logs
+bun install --dev @stacksjs/ts-logs
+# bun add --dev @stacksjs/ts-logs
+# bun i -d @stacksjs/ts-logs
 
 # or, install globally via
-bun add --global ts-logs
+bun add --global @stacksjs/ts-logs
 ```
 
 ```sh [pnpm]
-pnpm add --save-dev ts-logs
-# pnpm i -d ts-logs
+pnpm add --save-dev @stacksjs/ts-logs
+# pnpm i -d @stacksjs/ts-logs
 
 # or, install globally via
-pnpm add --global ts-logs
+pnpm add --global @stacksjs/ts-logs
 ```
 
 ```sh [yarn]
-yarn add --dev ts-logs
-# yarn i -d ts-logs
+yarn add --dev @stacksjs/ts-logs
+# yarn i -d @stacksjs/ts-logs
 
 # or, install globally via
-yarn global add ts-logs
+yarn global add @stacksjs/ts-logs
 ```
 
 ```sh [brew]

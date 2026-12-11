@@ -29,7 +29,7 @@ describe('published package', () => {
     for (const target of targets)
       expect(existsSync(resolve(import.meta.dir, '..', target)), target).toBeTrue()
 
-    const library = await import('ts-logs')
+    const library = await import('@stacksjs/ts-logs')
     expect(library.Logger).toBeFunction()
   })
 })

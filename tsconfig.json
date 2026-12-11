@@ -6,8 +6,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "ts-logs": ["./src/index.ts"],
-      "ts-logs/*": ["./src/*"]
+      "@stacksjs/ts-logs": ["./src/index.ts"],
+      "@stacksjs/ts-logs/*": ["./src/*"]
     },
     "resolveJsonModule": true,
     "types": ["bun"],

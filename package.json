@@ -1,5 +1,5 @@
 {
-  "name": "ts-logs",
+  "name": "@stacksjs/ts-logs",
   "type": "module",
   "sideEffects": false,
   "version": "0.3.34",

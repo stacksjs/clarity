@@ -7,7 +7,7 @@ ts-logs includes built-in performance tracking capabilities that help you measur
 The `time()` method starts a timer and returns a function that, when called, logs the elapsed time:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('performance')
 

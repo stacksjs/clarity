@@ -12,7 +12,7 @@ The `ConfigManager` is responsible for managing configuration storage, loading, 
 - Validating configuration values
 
 ```ts
-import { ConfigManager } from 'ts-logs/storage'
+import { ConfigManager } from '@stacksjs/ts-logs/storage'
 
 // Initialize with a name and optional default config
 const manager = new ConfigManager('ts-logs', {
@@ -41,7 +41,7 @@ The path can be customized through:
 3. Programmatic setting
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Set custom log directory at creation time
 const logger = new Logger('app', {
@@ -65,7 +65,7 @@ When writing logs to disk, ts-logs implements file locking to prevent concurrent
 ts-logs supports automatic log rotation to manage log file sizes and retention:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Configure rotation
 const logger = new Logger('app', {
@@ -94,7 +94,7 @@ Rotated files can be:
 For sensitive logs, ts-logs supports encryption:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Set up encryption
 const logger = new Logger('secure-app', {
@@ -119,7 +119,7 @@ Encryption features include:
 The configuration system supports persistence across application restarts:
 
 ```ts
-import { ConfigManager } from 'ts-logs/storage'
+import { ConfigManager } from '@stacksjs/ts-logs/storage'
 
 // Initialize config manager
 const manager = new ConfigManager('my-app')
@@ -143,7 +143,7 @@ The configuration is stored in:
 ### Path Resolution
 
 ```ts
-import { getProjectRoot } from 'ts-logs/config'
+import { getProjectRoot } from '@stacksjs/ts-logs/config'
 
 // Get project root directory
 const rootDir = getProjectRoot()
@@ -155,7 +155,7 @@ const logsPath = getProjectRoot('logs', { relative: true })
 ### Working with Log Files
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 
@@ -176,7 +176,7 @@ stream.on('data', (chunk) => {
 ts-logs's architecture allows for implementing custom storage adapters for special use cases:
 
 ```ts
-import { config, Logger } from 'ts-logs'
+import { config, Logger } from '@stacksjs/ts-logs'
 import { S3StorageAdapter } from './my-adapters'
 
 // Example of extending with a custom storage adapter

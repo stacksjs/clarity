@@ -9,8 +9,8 @@ ts-logs offers flexible configuration options to suit your needs, from basic log
 The most direct way to configure ts-logs is through code:
 
 ```ts
-import type { TsLogsConfig } from 'ts-logs'
-import { Logger } from 'ts-logs'
+import type { TsLogsConfig } from '@stacksjs/ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   // Basic Settings

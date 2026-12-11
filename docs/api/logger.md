@@ -5,7 +5,7 @@ The Logger class is the core component of ts-logs, providing robust logging func
 ## Basic Usage
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Create a logger with a name
 const logger = new Logger('app')
@@ -336,7 +336,7 @@ Checks if the logger is running in server mode.
 ts-logs provides a pre-configured logger instance:
 
 ```ts
-import { logger } from 'ts-logs'
+import { logger } from '@stacksjs/ts-logs'
 
 // Use the default logger
 await logger.info('Application started')
@@ -349,7 +349,7 @@ The default logger uses the name 'stacks' and applies the global configuration.
 ### Custom Formatting
 
 ```ts
-import { Logger, JsonFormatter } from 'ts-logs'
+import { Logger, JsonFormatter } from '@stacksjs/ts-logs'
 
 const logger = new Logger('api', {
   formatter: new JsonFormatter(),
@@ -362,7 +362,7 @@ const logger = new Logger('api', {
 ### Fingers-Crossed Mode
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Only write to log file when errors occur
 const logger = new Logger('app', {
@@ -378,7 +378,7 @@ const logger = new Logger('app', {
 ### Log Rotation with Encryption
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('secure-app', {
   rotation: {

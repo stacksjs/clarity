@@ -19,7 +19,7 @@ Each level can be enabled or disabled independently through configuration, allow
 ## Basic Usage
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 

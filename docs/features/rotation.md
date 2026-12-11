@@ -12,7 +12,7 @@ Log rotation is an essential feature for managing log files in production enviro
 Rotation can be enabled when creating a logger:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   rotation: {
@@ -141,7 +141,7 @@ const logger = new Logger('app', {
 You can also trigger rotation programmatically:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 
@@ -164,7 +164,7 @@ ts-logs is designed to handle rotation failures gracefully:
 A complete rotation configuration with all options:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   rotation: {

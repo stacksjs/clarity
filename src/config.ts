@@ -54,7 +54,7 @@ export const defaultConfig: TsLogsConfig = {
 //
 // Why not the obvious `export const config = await loadConfig()`: top-level
 // await turns this module — and therefore *every* dependent of
-// `ts-logs` — into an async-init module. Anything bundled along
+// `@stacksjs/ts-logs` — into an async-init module. Anything bundled along
 // with ts-logs inherits the TLA, so a single misbehaving config file (or a
 // transient `bunfig` hang) can freeze importers like `@stacksjs/bunpress`
 // at module-evaluation time. Keeping the export synchronous decouples

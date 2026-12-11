@@ -66,7 +66,7 @@ The pretty formatter enhances readability with:
 You can create custom formatters for specialized needs:
 
 ```ts
-import { Formatter, LogEntry } from 'ts-logs'
+import { Formatter, LogEntry } from '@stacksjs/ts-logs'
 
 // Example: CSV Formatter
 const csvFormatter: Formatter = {
@@ -94,7 +94,7 @@ ts-logs provides utilities for formatting specific parts of log entries:
 ### String Formatting
 
 ```ts
-import { format } from 'ts-logs'
+import { format } from '@stacksjs/ts-logs'
 
 // Format with placeholders
 const message = format('Found %d errors in %s', 3, 'document.txt')
@@ -112,7 +112,7 @@ const obj = format('Config: %o', { server: 'api.example.com', port: 443 })
 ### Color Formatting
 
 ```ts
-import { blue, colorize, green, red, reset, stripColors } from 'ts-logs'
+import { blue, colorize, green, red, reset, stripColors } from '@stacksjs/ts-logs'
 
 // Wrap text with color
 const status = colorize('SUCCESS', green)

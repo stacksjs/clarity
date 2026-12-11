@@ -11,7 +11,7 @@ The module includes functions to detect whether the code is running in a browser
 Checks if the code is running in a browser environment.
 
 ```ts
-import { isBrowserProcess } from 'ts-logs'
+import { isBrowserProcess } from '@stacksjs/ts-logs'
 
 if (isBrowserProcess()) {
   // Code to run only in browser
@@ -30,7 +30,7 @@ Returns `true` if running in a browser, `false` otherwise.
 Asynchronously checks if the code is running in a server environment.
 
 ```ts
-import { isServerProcess } from 'ts-logs'
+import { isServerProcess } from '@stacksjs/ts-logs'
 
 async function runServerCode() {
   if (await isServerProcess()) {
@@ -53,7 +53,7 @@ Returns a `Promise` that resolves to `true` if running in Node.js, Bun, or React
 Splits an array into smaller chunks of a specified size.
 
 ```ts
-import { chunk } from 'ts-logs'
+import { chunk } from '@stacksjs/ts-logs'
 
 const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 const chunks = chunk(array, 3)
@@ -80,7 +80,7 @@ const chunks = chunk(array, 3)
 ### Using chunk for Batch Processing
 
 ```ts
-import { chunk } from 'ts-logs'
+import { chunk } from '@stacksjs/ts-logs'
 
 // Process items in batches
 async function processItems(items: string[]) {
@@ -99,7 +99,7 @@ async function processItems(items: string[]) {
 ### Environment-Specific Code
 
 ```ts
-import { isBrowserProcess, isServerProcess } from 'ts-logs'
+import { isBrowserProcess, isServerProcess } from '@stacksjs/ts-logs'
 
 async function initializeLogger() {
   if (isBrowserProcess()) {

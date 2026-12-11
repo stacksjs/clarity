@@ -9,7 +9,7 @@ ts-logs is designed to integrate seamlessly with other tools and systems in your
 ts-logs can be configured to output logs in a format compatible with the ELK stack:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import { ElasticsearchFormatter } from './custom-formatters'
 
 // Create a logger with Elasticsearch-friendly output
@@ -26,7 +26,7 @@ Example custom Elasticsearch formatter:
 
 ```ts
 import os from 'node:os'
-import { Formatter, LogEntry } from 'ts-logs'
+import { Formatter, LogEntry } from '@stacksjs/ts-logs'
 
 class ElasticsearchFormatter implements Formatter {
   constructor(private options: { addMetadata: boolean, includeHostInfo: boolean }) {}
@@ -76,7 +76,7 @@ class ElasticsearchFormatter implements Formatter {
 Integration with Datadog using the Datadog agent:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import { DatadogFormatter } from './datadog-formatter'
 
 const logger = new Logger('app', {
@@ -91,7 +91,7 @@ const logger = new Logger('app', {
 Example Datadog formatter:
 
 ```ts
-import { Formatter, LogEntry } from 'ts-logs'
+import { Formatter, LogEntry } from '@stacksjs/ts-logs'
 
 class DatadogFormatter implements Formatter {
   constructor(private config: { service: string, env: string, version: string }) {}
@@ -135,7 +135,7 @@ class DatadogFormatter implements Formatter {
 Send logs to AWS CloudWatch:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import { CloudWatchTransport } from './cloudwatch-transport'
 
 const logger = new Logger('app', {
@@ -235,7 +235,7 @@ class CloudWatchTransport implements Transport {
 Integration with Google Cloud Logging:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import { GCPLogFormatter } from './gcp-formatter'
 
 const logger = new Logger('app', {
@@ -256,7 +256,7 @@ const logger = new Logger('app', {
 Integrate ts-logs with Express.js for HTTP request logging:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import express from 'express'
 
 const app = express()
@@ -310,7 +310,7 @@ Create a custom NestJS logger using ts-logs:
 
 ```ts
 import { LoggerService } from '@nestjs/common'
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 export class TsLogsLogger implements LoggerService {
   private logger: Logger
@@ -382,7 +382,7 @@ bootstrap()
 Track MongoDB operations:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import { MongoClient } from 'mongodb'
 
 const logger = new Logger('mongodb')

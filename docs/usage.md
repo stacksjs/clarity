@@ -7,7 +7,7 @@ ts-logs offers two powerful ways to manage your logs: as a library in your code 
 ### Basic Setup
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Create a logger instance
 const logger = new Logger('app')
@@ -187,7 +187,7 @@ ts-logs log "Cache cleared" --name "system:cache"
 ### 1. API Server Logging
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import express from 'express'
 
 const app = express()
@@ -309,7 +309,7 @@ async function fetchData() {
 Enable encryption to protect sensitive log data:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('secure-app', {
   rotation: {
@@ -417,7 +417,7 @@ if (!validation.isValid) {
 Configure your logger with various options:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   // Log level

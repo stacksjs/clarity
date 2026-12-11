@@ -130,15 +130,15 @@ ts-logs tail --lines 50 --follow
 1. **Installation**
 
    ```bash
-   bun install ts-logs
+   bun install @stacksjs/ts-logs
 # or
-   npm install ts-logs
+   npm install @stacksjs/ts-logs
    ```
 
 2. **Basic Setup**
 
    ```ts
-   import { Logger } from 'ts-logs'
+   import { Logger } from '@stacksjs/ts-logs'
 
    const logger = new Logger('app', {
      level: 'debug',

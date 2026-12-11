@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ts-logs",
+      "name": "@stacksjs/ts-logs",
       "dependencies": {
         "bunfig": "^0.15.6",
       },

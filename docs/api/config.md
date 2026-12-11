@@ -7,7 +7,7 @@ The config module provides functionality for configuring the ts-logs logging sys
 ts-logs comes with sensible default settings that work out of the box. The default configuration is defined in the `defaultConfig` object:
 
 ```ts
-import { defaultConfig } from 'ts-logs'
+import { defaultConfig } from '@stacksjs/ts-logs'
 
 // Default config includes:
 // - Log level: info
@@ -67,7 +67,7 @@ ts-logs automatically loads configuration from various sources, with the followi
 The configuration is loaded using the Bunfig library:
 
 ```ts
-import { config } from 'ts-logs'
+import { config } from '@stacksjs/ts-logs'
 
 // Access the loaded configuration
 console.log(`Log level: ${config.level}`)
@@ -100,7 +100,7 @@ You can use environment variables to override configuration:
 The loaded configuration object:
 
 ```ts
-import { config } from 'ts-logs'
+import { config } from '@stacksjs/ts-logs'
 
 // Example usage
 const logger = new Logger('myapp', {
@@ -114,7 +114,7 @@ const logger = new Logger('myapp', {
 The default configuration object:
 
 ```ts
-import { defaultConfig } from 'ts-logs'
+import { defaultConfig } from '@stacksjs/ts-logs'
 
 // Example: Create a custom config based on defaults
 const customConfig = {
@@ -130,7 +130,7 @@ You can create a `ts-logs.config.js` or `ts-logs.config.ts` file in your project
 
 ```ts
 // ts-logs.config.ts
-import type { TsLogsConfig } from 'ts-logs'
+import type { TsLogsConfig } from '@stacksjs/ts-logs'
 
 const config: Partial<TsLogsConfig> = {
   level: 'debug',

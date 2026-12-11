@@ -5,7 +5,7 @@ This guide covers everything you need to know about using ts-logs as a library i
 ## Quick Start
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 await logger.info('Hello, ts-logs!')
@@ -18,7 +18,7 @@ await logger.info('Hello, ts-logs!')
 The `Logger` class is the main entry point:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Basic logger
 const logger = new Logger('app')
@@ -214,7 +214,7 @@ catch (error) {
 ts-logs provides flexible log rotation options to manage log files effectively:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Basic rotation with defaults
 const logger = new Logger('app', {
@@ -330,7 +330,7 @@ const logger = new Logger('app', {
 ts-logs supports encryption of log files for sensitive data protection:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // Create a logger with encryption enabled
 const logger = new Logger('secure-app', {
@@ -476,7 +476,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 ```ts
 import type { Component } from 'vue'
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 export const MyComponent: Component = {
   setup() {

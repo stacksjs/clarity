@@ -178,7 +178,7 @@ export interface Logger {
 ### Using LogLevel
 
 ```ts
-import type { LogLevel } from 'ts-logs'
+import type { LogLevel } from '@stacksjs/ts-logs'
 
 function setLogLevel(level: LogLevel) {
   // Set the log level for your application
@@ -193,7 +193,7 @@ setLogLevel('info') // Valid
 ### Creating Custom Configuration
 
 ```ts
-import type { TsLogsConfig, RotationConfig } from 'ts-logs'
+import type { TsLogsConfig, RotationConfig } from '@stacksjs/ts-logs'
 
 const rotationConfig: RotationConfig = {
   frequency: 'daily',

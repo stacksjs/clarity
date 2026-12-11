@@ -7,7 +7,7 @@ ts-logs provides flexible formatting options for log messages, helping you creat
 ts-logs supports format string placeholders similar to `printf` in C or `console.log` in JavaScript:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 
@@ -40,7 +40,7 @@ await logger.info('Config: %o', { server: 'api.example.com', port: 443 })
 ts-logs provides color formatting for terminal output:
 
 ```ts
-import { blue, colorize, green, Logger, red } from 'ts-logs'
+import { blue, colorize, green, Logger, red } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app')
 
@@ -98,7 +98,7 @@ Output:
 You can create custom formatters by implementing the `Formatter` interface:
 
 ```ts
-import { Formatter, LogEntry, Logger } from 'ts-logs'
+import { Formatter, LogEntry, Logger } from '@stacksjs/ts-logs'
 
 // Create a custom formatter
 const csvFormatter: Formatter = {
@@ -170,7 +170,7 @@ Output:
 Remove color codes from log output:
 
 ```ts
-import { stripColors } from 'ts-logs'
+import { stripColors } from '@stacksjs/ts-logs'
 
 const coloredText = `${red}Error:${reset} Failed`
 const plainText = stripColors(coloredText) // "Error: Failed"
@@ -186,7 +186,7 @@ ts-logs renders Markdown-style links as clickable hyperlinks in capable terminal
 - Local files are converted into `file://` links if they exist, e.g. `[open log](./logs/app.log)`.
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('docs')
 

@@ -7,7 +7,7 @@ ts-logs provides robust encryption capabilities to secure sensitive log data. En
 Encryption is configured as part of the rotation options:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('app', {
   rotation: {
@@ -108,7 +108,7 @@ Compressing data before encryption:
 ts-logs provides methods to decrypt logs when needed:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 const logger = new Logger('secure-app', {
   // ... encryption configuration
@@ -163,7 +163,7 @@ ts-logs uses industry-standard encryption methods:
 ## Example: Compliant Healthcare Logging
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 
 // HIPAA-compliant logger for healthcare data
 const patientLogger = new Logger('patient-records', {

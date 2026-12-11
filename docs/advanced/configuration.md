@@ -19,7 +19,7 @@ ts-logs uses [bunfig](https://github.com/wobsoriano/bunfig) to support multiple 
 
 ```ts
 // ts-logs.config.ts
-import type { TsLogsConfig } from 'ts-logs'
+import type { TsLogsConfig } from '@stacksjs/ts-logs'
 
 const config: Partial<TsLogsConfig> = {
   level: 'debug',
@@ -80,7 +80,7 @@ Environment variables take precedence over configuration files.
 For applications that need to change logging behavior at runtime:
 
 ```ts
-import { config as globalConfig, Logger } from 'ts-logs'
+import { config as globalConfig, Logger } from '@stacksjs/ts-logs'
 
 // Create logger with initial configuration
 const logger = new Logger('app', {
@@ -103,7 +103,7 @@ function updateGlobalConfig(newConfig) {
 Configure ts-logs differently based on the runtime environment:
 
 ```ts
-import { Logger } from 'ts-logs'
+import { Logger } from '@stacksjs/ts-logs'
 import { isDevelopment, isProduction, isTest } from './env-helpers'
 
 // Base config
@@ -150,7 +150,7 @@ const logger = new Logger('app', {
 ### Complete Configuration Example
 
 ```ts
-import type { TsLogsConfig } from 'ts-logs'
+import type { TsLogsConfig } from '@stacksjs/ts-logs'
 
 const completeConfig: TsLogsConfig = {
   // Log level determines which messages are recorded
@@ -219,7 +219,7 @@ const completeConfig: TsLogsConfig = {
 ### Rotation Configuration
 
 ```ts
-import type { RotationConfig } from 'ts-logs'
+import type { RotationConfig } from '@stacksjs/ts-logs'
 
 const rotationConfig: RotationConfig = {
   // Time-based rotation options
@@ -260,7 +260,7 @@ const rotationConfig: RotationConfig = {
 ### Extended Logger Options
 
 ```ts
-import type { ExtendedLoggerOptions } from 'ts-logs'
+import type { ExtendedLoggerOptions } from '@stacksjs/ts-logs'
 
 const loggerOptions: ExtendedLoggerOptions = {
   // Log level
